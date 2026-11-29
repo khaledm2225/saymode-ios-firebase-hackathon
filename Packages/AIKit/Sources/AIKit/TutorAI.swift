@@ -22,4 +22,8 @@ public struct TutorAI: Sendable {
     public var sentenceFixer: any SentenceFixing {
         HybridSentenceFixer(generator: generator)
     }
+
+    public var wordExplainer: any WordExplaining {
+        HybridWordExplainer(generator: generator)
+    }
 }
