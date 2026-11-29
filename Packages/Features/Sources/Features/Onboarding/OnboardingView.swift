@@ -63,7 +63,7 @@ private struct WelcomeScreen: View {
     }
 }
 
-/// The hero art on its sun circle, with a greeting written in each speech bubble.
+/// The hero art on its sun circle, with a greeting in each speech bubble: one for each language the app teaches.
 /// The greetings are part of the picture, so they scale with it and not with the text size.
 private struct WelcomeHero: View {
     private struct Greeting {
@@ -75,10 +75,9 @@ private struct WelcomeHero: View {
     private static let designWidth: CGFloat = 340
     private static let greetings = [
         Greeting(text: "Hola", center: UnitPoint(x: 0.188, y: 0.134)),
-        Greeting(text: "こんにちは", center: UnitPoint(x: 0.562, y: 0.092)),
+        Greeting(text: "Hello", center: UnitPoint(x: 0.562, y: 0.092)),
         Greeting(text: "Bonjour", center: UnitPoint(x: 0.826, y: 0.229)),
-        Greeting(text: "Ciao", center: UnitPoint(x: 0.103, y: 0.352)),
-        Greeting(text: "مرحبا", center: UnitPoint(x: 0.8, y: 0.433))
+        Greeting(text: "Hallo", center: UnitPoint(x: 0.103, y: 0.352))
     ]
 
     var body: some View {
