@@ -26,6 +26,8 @@ struct ContentView: View {
                     switch route {
                     case .fixSentence:
                         FixSentenceView(viewModel: root.makeFixSentenceViewModel(for: plan), onBack: home.goBack)
+                    case .explainWord:
+                        ExplainWordView(viewModel: root.makeExplainWordViewModel(for: plan), onBack: home.goBack)
                     }
                 }
             }

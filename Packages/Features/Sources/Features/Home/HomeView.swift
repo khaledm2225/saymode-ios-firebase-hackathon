@@ -20,6 +20,14 @@ struct HomeView: View {
                 ) {
                     onOpen(.fixSentence)
                 }
+                FeatureCard(
+                    icon: .word,
+                    tileFill: .sun,
+                    title: .features("word.title"),
+                    subtitle: .features("home.word.body")
+                ) {
+                    onOpen(.explainWord)
+                }
                 progress
             }
             .padding(DSMetrics.Spacing.lg)

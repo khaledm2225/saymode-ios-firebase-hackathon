@@ -39,4 +39,13 @@ struct CompositionRoot {
             ownLanguage: plan.ownLanguage
         )
     }
+
+    func makeExplainWordViewModel(for plan: LearnerPlan) -> ExplainWordViewModel {
+        ExplainWordViewModel(
+            useCase: ExplainWordUseCase(explainer: tutorAI.wordExplainer),
+            consent: consent,
+            learningLanguage: plan.learningLanguage,
+            ownLanguage: plan.ownLanguage
+        )
+    }
 }

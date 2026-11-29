@@ -3,6 +3,7 @@ import Observation
 /// The features Home's cards push inside the Home tab.
 public enum HomeRoute: Hashable, Sendable {
     case fixSentence
+    case explainWord
 }
 
 /// Decides what the Home tab shows on top of Home.

@@ -74,5 +74,13 @@
   "tab.settings": "Settings",
   "settings.title": "Settings",
   "settings.privacy.title": "Privacy policy",
-  "settings.privacy.body": "How saymode uses your data."
+  "settings.privacy.body": "How saymode uses your data.",
+  "word.title": "Explain a word",
+  "word.jody %@": "Give me any %@ word.",
+  "word.field.label %@": "A %@ word",
+  "word.field.placeholder": "Write a word",
+  "word.button": "Explain it",
+  "word.error.tooLong %lld": "That word is too long. Keep it under %lld characters.",
+  "word.error.couldNotExplain": "Jody couldn't explain it. Try again.",
+  "home.word.body": "Its meaning, an example and how to say it."
 }
