@@ -14,6 +14,8 @@ protocol GenerationEngine: Sendable {
 struct ModelGenerationEngine<Model: LanguageModel>: GenerationEngine {
     /// Asked on every request, so a cloud model renamed in Remote Config is picked up without a restart.
     let model: @Sendable () async throws -> Model
+    /// A cap on the answer's length, for a model that sometimes does not stop writing. Nil means no cap.
+    var maxAnswerTokens: Int?
 
     func generate<Content: Generable & Sendable>(
         _ type: Content.Type,
@@ -22,6 +24,7 @@ struct ModelGenerationEngine<Model: LanguageModel>: GenerationEngine {
     ) async throws -> Content {
         // A new session for every request, so one answer never leaks into the next.
         let session = LanguageModelSession(model: try await model(), instructions: instructions)
-        return try await session.respond(to: prompt, generating: type).content
+        let options = GenerationOptions(maximumResponseTokens: maxAnswerTokens)
+        return try await session.respond(to: prompt, generating: type, options: options).content
     }
 }
