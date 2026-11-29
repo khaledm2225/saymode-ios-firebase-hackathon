@@ -22,8 +22,11 @@ struct ContentView: View {
             case .onboarding:
                 OnboardingView(coordinator: root.makeOnboardingCoordinator(onFinished: coordinator.finishOnboarding))
             case .home(let plan):
-                NavigationStack {
-                    FixSentenceView(viewModel: root.makeFixSentenceViewModel(for: plan), onBack: {})
+                MainTabView(plan: plan, privacyPolicyURL: CompositionRoot.privacyPolicyURL, coordinator: HomeCoordinator()) { route, home in
+                    switch route {
+                    case .fixSentence:
+                        FixSentenceView(viewModel: root.makeFixSentenceViewModel(for: plan), onBack: home.goBack)
+                    }
                 }
             }
         }
