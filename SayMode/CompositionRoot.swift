@@ -12,13 +12,17 @@ struct CompositionRoot {
 
     private let consent: any CloudConsent = UserDefaultsCloudConsent()
     private let planStore: any LearnerPlanStoring
+    private let progressStore: any ProgressStoring
     private let tutorAI: TutorAI
 
     init() {
         #if DEBUG
-        planStore = LocalLearnerPlanStore.requested() ?? FirestoreLearnerPlanStore()
+        let localPlanStore = LocalLearnerPlanStore.requested()
+        planStore = localPlanStore ?? FirestoreLearnerPlanStore()
+        progressStore = localPlanStore == nil ? FirestoreProgressStore() : LocalProgressStore()
         #else
         planStore = FirestoreLearnerPlanStore()
+        progressStore = FirestoreProgressStore()
         #endif
         tutorAI = TutorAI(cloudModel: { try await CloudModel.gemini() }, consent: consent)
     }
@@ -51,5 +55,12 @@ struct CompositionRoot {
 
     func makeChatViewModel(for plan: LearnerPlan) -> ChatViewModel {
         ChatViewModel(useCase: ChatWithJodyUseCase(replier: tutorAI.chatReplier), consent: consent, plan: plan)
+    }
+
+    func makeProgressViewModel(for plan: LearnerPlan) -> ProgressViewModel {
+        ProgressViewModel(
+            useCase: SummarizeProgressUseCase(summarizer: tutorAI.progressSummarizer, store: progressStore),
+            plan: plan
+        )
     }
 }

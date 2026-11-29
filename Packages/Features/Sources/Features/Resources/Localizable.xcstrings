@@ -541,6 +541,17 @@
         }
       }
     },
+    "home.progress.error": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jody couldn't save your progress. Check your connection."
+          }
+        }
+      }
+    },
     "home.progress.title": {
       "extractionState": "manual",
       "localizations": {
@@ -548,6 +559,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Your progress"
+          }
+        }
+      }
+    },
+    "home.progress.writing": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jody is writing your progress."
           }
         }
       }

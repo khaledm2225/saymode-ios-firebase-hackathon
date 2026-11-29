@@ -8,14 +8,17 @@ public struct MainTabView<Destination: View>: View {
     private let plan: LearnerPlan
     private let privacyPolicyURL: URL
     @State private var chat: ChatViewModel
+    @State private var progress: ProgressViewModel
     @State private var coordinator: HomeCoordinator
     private let destination: (HomeRoute, HomeCoordinator) -> Destination
 
-    public init(plan: LearnerPlan, privacyPolicyURL: URL, chat: ChatViewModel, coordinator: HomeCoordinator,
+    public init(plan: LearnerPlan, privacyPolicyURL: URL, chat: ChatViewModel, progress: ProgressViewModel,
+                coordinator: HomeCoordinator,
                 @ViewBuilder destination: @escaping (HomeRoute, HomeCoordinator) -> Destination) {
         self.plan = plan
         self.privacyPolicyURL = privacyPolicyURL
         _chat = State(initialValue: chat)
+        _progress = State(initialValue: progress)
         _coordinator = State(initialValue: coordinator)
         self.destination = destination
     }
@@ -24,7 +27,7 @@ public struct MainTabView<Destination: View>: View {
         TabView {
             Tab {
                 NavigationStack(path: $coordinator.path) {
-                    HomeView(plan: plan, chat: chat, onOpenChat: coordinator.openChat, onOpen: coordinator.open)
+                    HomeView(plan: plan, chat: chat, progress: progress, onOpenChat: coordinator.openChat, onOpen: coordinator.open)
                         .navigationDestination(for: HomeRoute.self) { route in
                             destination(route, coordinator)
                         }
@@ -39,8 +42,13 @@ public struct MainTabView<Destination: View>: View {
             }
         }
         .tint(.ds(.text))
-        .fullScreenCover(isPresented: $coordinator.isChatOpen) {
+        .fullScreenCover(isPresented: $coordinator.isChatOpen, onDismiss: summarizeChat) {
             ChatView(viewModel: chat, onClose: coordinator.closeChat)
         }
+    }
+
+    /// Jody sums up the chat once it is closed.
+    private func summarizeChat() {
+        Task { await progress.chatClosed(with: chat.recap) }
     }
 }

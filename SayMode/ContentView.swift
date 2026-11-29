@@ -22,7 +22,8 @@ struct ContentView: View {
             case .onboarding:
                 OnboardingView(coordinator: root.makeOnboardingCoordinator(onFinished: coordinator.finishOnboarding))
             case .home(let plan):
-                MainTabView(plan: plan, privacyPolicyURL: CompositionRoot.privacyPolicyURL, chat: root.makeChatViewModel(for: plan), coordinator: HomeCoordinator()) { route, home in
+                MainTabView(plan: plan, privacyPolicyURL: CompositionRoot.privacyPolicyURL, chat: root.makeChatViewModel(for: plan),
+                            progress: root.makeProgressViewModel(for: plan), coordinator: HomeCoordinator()) { route, home in
                     switch route {
                     case .fixSentence:
                         FixSentenceView(viewModel: root.makeFixSentenceViewModel(for: plan), onBack: home.goBack)

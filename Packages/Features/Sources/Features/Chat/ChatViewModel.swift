@@ -58,6 +58,11 @@ public final class ChatViewModel {
         messages.count { $0.author == .user }
     }
 
+    /// The chat and its fixed mistakes, for the progress summary.
+    public var recap: ChatRecap {
+        ChatRecap(messages: messages, fixes: entries.compactMap(\.fix))
+    }
+
     public var latestJodyMessage: ChatMessage? {
         messages.last { $0.author != .user }
     }
