@@ -102,3 +102,13 @@ public struct DSAvatarView: View {
             }
     }
 }
+
+/// The solid icons of the tab bar, made for saymode. They are templates, so the tab bar tints them.
+public enum DSTabIcon: String, CaseIterable, Sendable {
+    case home = "tab-home"
+    case settings = "tab-settings"
+
+    public var image: Image {
+        Image(rawValue, bundle: .module)
+    }
+}

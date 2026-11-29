@@ -1,19 +1,22 @@
 import AIKit
 import Domain
 import Features
+import Foundation
 import FirebaseKit
 
 /// The one place that creates the real parts of the app and connects them.
 /// Screens get what they need from here and never build a dependency themselves.
 @MainActor
 struct CompositionRoot {
+    static let privacyPolicyURL = URL(string: "https://saymode.pages.dev/privacy")!
+
     private let consent: any CloudConsent = UserDefaultsCloudConsent()
     private let planStore: any LearnerPlanStoring
     private let tutorAI: TutorAI
 
     init() {
         #if DEBUG
-        planStore = LocalLearnerPlanStore.isRequested ? LocalLearnerPlanStore() : FirestoreLearnerPlanStore()
+        planStore = LocalLearnerPlanStore.requested() ?? FirestoreLearnerPlanStore()
         #else
         planStore = FirestoreLearnerPlanStore()
         #endif

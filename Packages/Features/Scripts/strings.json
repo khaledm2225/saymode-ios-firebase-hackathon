@@ -59,5 +59,20 @@
   "goal.everydayTalk.detail": "Friends and daily life",
   "launch.error.title": "Jody can't reach saymode",
   "launch.error.body": "Check your connection and try again.",
-  "launch.error.retry": "Try again"
+  "launch.error.retry": "Try again",
+  "home.title": "Today",
+  "home.greeting.morning": "Good morning",
+  "home.greeting.morning.name %@": "Good morning, %@",
+  "home.greeting.afternoon": "Good afternoon",
+  "home.greeting.afternoon.name %@": "Good afternoon, %@",
+  "home.greeting.evening": "Good evening",
+  "home.greeting.evening.name %@": "Good evening, %@",
+  "home.fix.body": "Jody fixes it and tells you why.",
+  "home.progress.title": "Your progress",
+  "home.progress.empty": "Chat with Jody, and your progress shows up here.",
+  "tab.home": "Home",
+  "tab.settings": "Settings",
+  "settings.title": "Settings",
+  "settings.privacy.title": "Privacy policy",
+  "settings.privacy.body": "How saymode uses your data."
 }
