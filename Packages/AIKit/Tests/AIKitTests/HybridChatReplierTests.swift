@@ -68,6 +68,25 @@ final class HybridChatReplierTests: XCTestCase {
         XCTAssertEqual(reply.message.author, .jody(.cloud))
     }
 
+    func test_reply_retriesInCloud_whenTheOnDeviceReplyRepeatsItself() async throws {
+        let engine = EngineSpy(answering: ReplyDraft(reply: String(repeating: "¿Cómo fue tu día hoy? ", count: 20)))
+
+        let reply = try await makeReplier(onDeviceEngine: engine).reply(to: history, for: plan)
+
+        XCTAssertEqual(reply.message.author, .jody(.cloud))
+        XCTAssertEqual(reply.message.text, ReplyDraft.sample.reply)
+    }
+
+    func test_openingMessage_retriesInCloud_whenTheOnDeviceMessageRepeatsItself() async throws {
+        let engine = EngineSpy(answering: OpeningDraft(message: String(repeating: "¡Hola! ", count: 80)))
+        let cloudEngine = EngineSpy(answering: OpeningDraft(message: "¡Hola, Sarah! ¿Qué tal tu mañana?"))
+        let replier = HybridChatReplier(generator: .make(onDeviceEngine: engine, cloudEngine: cloudEngine))
+
+        let message = try await replier.openingMessage(for: plan, dayPart: .morning)
+
+        XCTAssertEqual(message.author, .jody(.cloud))
+    }
+
     private func makeReplier(onDeviceEngine: EngineSpy) -> HybridChatReplier {
         HybridChatReplier(generator: .make(onDeviceEngine: onDeviceEngine, cloudEngine: EngineSpy(answering: ReplyDraft.sample)))
     }

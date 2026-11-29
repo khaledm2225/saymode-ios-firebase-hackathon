@@ -11,7 +11,7 @@ struct HybridProgressSummarizer: ProgressSummarizing {
             instructions: SummaryPrompt.instructions(for: plan),
             prompt: SummaryPrompt.prompt(for: recap),
             languages: [plan.learningLanguage, plan.ownLanguage],
-            isUsable: { !$0.summary.isBlank }
+            isUsable: { !$0.summary.isBlank && !$0.summary.isRunaway(maxLength: ProgressSummary.maxLength) }
         )
         return (answer.content.summary, answer.source)
     }

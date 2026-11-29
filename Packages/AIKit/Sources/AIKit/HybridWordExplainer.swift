@@ -11,7 +11,7 @@ struct HybridWordExplainer: WordExplaining {
             instructions: WordPrompt.instructions(for: request),
             prompt: WordPrompt.prompt(for: request),
             languages: [request.learningLanguage, request.ownLanguage],
-            isUsable: { !$0.meaning.isBlank && !$0.example.isBlank }
+            isUsable: { !$0.meaning.isBlank && !$0.example.isBlank && !$0.isRunaway }
         )
         return WordExplanation(
             word: request.word,
@@ -34,6 +34,12 @@ struct WordDraft: Equatable, Sendable {
 
     @Guide(description: "One short everyday sentence, in the language the learner is learning, that uses the word.")
     let example: String
+}
+
+extension WordDraft {
+    var isRunaway: Bool {
+        [pronunciation, meaning, example].contains { $0.isRunaway(maxLength: 300) }
+    }
 }
 
 /// What a model is told when it explains a word. The rules go in the instructions and the user's word goes in the prompt.

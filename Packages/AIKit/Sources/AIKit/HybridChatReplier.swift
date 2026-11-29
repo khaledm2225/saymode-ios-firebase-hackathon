@@ -4,6 +4,9 @@ import FoundationModels
 /// Writes Jody's side of the chat with whichever model the hybrid generator picks.
 /// Each reply is a new request that carries the latest messages, so every reply is routed on its own.
 struct HybridChatReplier: ChatReplying {
+    /// Jody writes one or two short sentences. Anything longer is a model that ran away.
+    static let maxMessageLength = 300
+
     let generator: HybridGenerator
 
     func openingMessage(for plan: LearnerPlan, dayPart: DayPart) async throws -> ChatMessage {
@@ -12,7 +15,7 @@ struct HybridChatReplier: ChatReplying {
             instructions: ChatPrompt.instructions(for: plan),
             prompt: ChatPrompt.openingPrompt(for: plan, dayPart: dayPart),
             languages: [plan.learningLanguage, plan.ownLanguage],
-            isUsable: { !$0.message.isBlank }
+            isUsable: { !$0.message.isBlank && !$0.message.isRunaway(maxLength: Self.maxMessageLength) }
         )
         return ChatMessage(author: .jody(answer.source), text: answer.content.message)
     }
@@ -26,7 +29,7 @@ struct HybridChatReplier: ChatReplying {
             instructions: ChatPrompt.instructions(for: plan),
             prompt: ChatPrompt.replyPrompt(for: history),
             languages: [plan.learningLanguage, plan.ownLanguage],
-            isUsable: { !$0.reply.isBlank }
+            isUsable: { !$0.reply.isBlank && !$0.reply.isRunaway(maxLength: Self.maxMessageLength) }
         )
         return JodyReply(
             message: ChatMessage(author: .jody(answer.source), text: answer.content.reply),
@@ -43,7 +46,7 @@ struct HybridChatReplier: ChatReplying {
             instructions: FixPrompt.instructions(for: request),
             prompt: FixPrompt.prompt(for: request),
             languages: [plan.learningLanguage, plan.ownLanguage],
-            isUsable: { !$0.correctedSentence.isBlank }
+            isUsable: { !$0.correctedSentence.isBlank && !$0.isRunaway }
         )
         guard let draft = answer?.content, !draft.mistake.isBlank, draft.correctedSentence != lastMessage.text else { return nil }
         return MistakeFix(wrote: draft.mistake, better: draft.correctedSentence, reason: draft.reason)
