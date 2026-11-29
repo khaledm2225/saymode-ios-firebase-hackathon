@@ -11,7 +11,8 @@ let package = Package(
         .package(path: "../Domain")
     ],
     targets: [
-        .target(name: "AIKit", dependencies: ["Domain"])
+        .target(name: "AIKit", dependencies: ["Domain"]),
+        .testTarget(name: "AIKitTests", dependencies: ["AIKit"])
     ],
     swiftLanguageModes: [.v6]
 )
