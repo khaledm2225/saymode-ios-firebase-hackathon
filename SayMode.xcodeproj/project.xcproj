@@ -13,9 +13,11 @@
   "packages": [
     {
       "kind": "local",
+      "path": "Packages/AIKit",
+    }, {
+      "kind": "local",
       "path": "Packages/DesignSystem",
-    },
-    {
+    }, {
       "kind": "local",
       "path": "Packages/Domain",
     },
@@ -45,10 +47,12 @@
       ],
       "package-product-members": [
         {
+          "product-name": "AIKit",
+          "build-phase": { "build-phase": "frameworks" },
+        }, {
           "product-name": "DesignSystem",
           "build-phase": { "build-phase": "frameworks" },
-        },
-        {
+        }, {
           "product-name": "Domain",
           "build-phase": { "build-phase": "frameworks" },
         },
