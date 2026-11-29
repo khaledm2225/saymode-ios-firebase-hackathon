@@ -38,4 +38,8 @@ public struct TutorAI: Sendable {
     public var chatReplier: any ChatReplying {
         HybridChatReplier(generator: generator)
     }
+
+    public var progressSummarizer: any ProgressSummarizing {
+        HybridProgressSummarizer(generator: generator)
+    }
 }

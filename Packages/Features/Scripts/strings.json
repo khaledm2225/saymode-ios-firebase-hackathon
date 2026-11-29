@@ -97,5 +97,7 @@
   "home.chat.body.morning %@": "Jody is asking about your morning. Answer in %@.",
   "home.chat.body.afternoon %@": "Jody is asking about your afternoon. Answer in %@.",
   "home.chat.body.evening %@": "Jody is asking about your evening. Answer in %@.",
-  "home.chat.body.reply %@": "Jody is waiting for your answer in %@."
+  "home.chat.body.reply %@": "Jody is waiting for your answer in %@.",
+  "home.progress.error": "Jody couldn't save your progress. Check your connection.",
+  "home.progress.writing": "Jody is writing your progress."
 }

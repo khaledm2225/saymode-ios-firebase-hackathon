@@ -6,6 +6,7 @@ import SwiftUI
 struct HomeView: View {
     let plan: LearnerPlan
     let chat: ChatViewModel
+    let progress: ProgressViewModel
     let onOpenChat: () -> Void
     let onOpen: (HomeRoute) -> Void
     @State private var dayPart = DayPart(date: .now)
@@ -31,13 +32,14 @@ struct HomeView: View {
                 ) {
                     onOpen(.explainWord)
                 }
-                progress
+                progressSection
             }
             .padding(DSMetrics.Spacing.lg)
         }
         .dsGround()
         .toolbar(.hidden, for: .navigationBar)
         .onAppear { dayPart = DayPart(date: .now) }
+        .task { await progress.load() }
     }
 
     private var header: some View {
@@ -66,17 +68,40 @@ struct HomeView: View {
         }
     }
 
-    private var progress: some View {
+    private var progressSection: some View {
         VStack(alignment: .leading, spacing: DSMetrics.Spacing.sm) {
             Text(.features("home.progress.title"))
                 .dsFont(.heading)
                 .foregroundStyle(.ds(.text))
                 .accessibilityAddTraits(.isHeader)
             DSStaticCard {
-                Text(.features("home.progress.empty"))
-                    .dsFont(.callout)
-                    .foregroundStyle(.ds(.muted))
-                    .frame(maxWidth: .infinity, alignment: .leading)
+                VStack(alignment: .leading, spacing: DSMetrics.Spacing.xs) {
+                    if progress.isWriting {
+                        TypingDots()
+                        Text(.features("home.progress.writing"))
+                            .dsFont(.callout)
+                            .foregroundStyle(.ds(.muted))
+                    } else if let summary = progress.summary {
+                        HStack {
+                            Text(summary.addedAt, format: .dateTime.day().month(.abbreviated).year())
+                                .dsFont(.caption)
+                                .foregroundStyle(.ds(.muted))
+                            Spacer()
+                            SourceBadge(source: summary.source)
+                        }
+                        Text(verbatim: summary.text)
+                            .dsFont(.calloutStrong)
+                            .foregroundStyle(.ds(.text))
+                    } else {
+                        Text(.features("home.progress.empty"))
+                            .dsFont(.callout)
+                            .foregroundStyle(.ds(.muted))
+                    }
+                    if progress.didFailToSave {
+                        FailureLine(text: .features("home.progress.error"))
+                    }
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
             }
         }
         .padding(.top, DSMetrics.Spacing.xs)
