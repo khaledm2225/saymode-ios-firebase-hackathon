@@ -27,7 +27,7 @@ public enum DSCharacterPose: String, CaseIterable, Sendable {
         case .nailedIt: LocalizedStringResource("Jody cheering and Pip jumping", bundle: .atURL(Bundle.module.bundleURL))
         case .oops: LocalizedStringResource("Jody laughing and Pip covering its mouth", bundle: .atURL(Bundle.module.bundleURL))
         case .thinking: LocalizedStringResource("Jody thinking and Pip with a question mark", bundle: .atURL(Bundle.module.bundleURL))
-        case .welcomeHero: LocalizedStringResource("Jody waving and Pip jumping, with greetings in five languages", bundle: .atURL(Bundle.module.bundleURL))
+        case .welcomeHero: LocalizedStringResource("Jody waving and Pip jumping, with greetings in four languages", bundle: .atURL(Bundle.module.bundleURL))
         case .jodyFace: LocalizedStringResource("Jody", bundle: .atURL(Bundle.module.bundleURL))
         }
     }
