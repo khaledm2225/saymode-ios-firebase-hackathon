@@ -43,6 +43,12 @@ public enum DSMetrics {
         public static let selectionCheck: CGFloat = 14
         /// Icon tile on cards.
         public static let iconTile: CGFloat = 50
+        /// The icon inside the "who answered" badge.
+        public static let badgeIcon: CGFloat = 14
+        /// The icon next to a small uppercase label.
+        public static let labelIcon: CGFloat = 15
+        /// The arrow on cards and buttons.
+        public static let arrowIcon: CGFloat = 20
         /// Height of one progress segment.
         public static let progressSegment: CGFloat = 10
     }
@@ -55,6 +61,19 @@ public enum DSMetrics {
         public static let md: CGFloat = 16
         public static let lg: CGFloat = 24
         public static let xl: CGFloat = 32
+    }
+
+    /// How screens use the window they get.
+    public enum Layout {
+        /// The widest a screen's content column may grow in a wide window.
+        public static let readableWidth: CGFloat = 560
+        /// Width over height of the welcome art.
+        public static let heroAspect: CGFloat = 848.0 / 1134.0
+        /// The share of the window height the welcome art may take. On today's iPhones the art
+        /// takes about 0.61 of it, so the limit only acts in a wide or a short window.
+        public static let heroHeightShare: CGFloat = 0.62
+        /// The share of the chat card art's height that the card's text keeps clear beside it.
+        public static let chatArtInsetShare: CGFloat = 0.6
     }
 
     /// The dark ground's layers.

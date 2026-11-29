@@ -30,6 +30,7 @@ public struct FixSentenceView: View {
                 answer
             }
             .padding(DSMetrics.Spacing.lg)
+            .dsReadableWidth()
         }
         .scrollDismissesKeyboard(.interactively)
         .dsGround()
@@ -84,13 +85,11 @@ public struct FixSentenceView: View {
 /// "Jody fixed it": the right sentence, what the user wrote, and the reason in their own language.
 struct FixCard: View {
     let fix: SentenceFix
-    @ScaledMetric(relativeTo: .caption) private var iconSize = 15
-
     var body: some View {
         DSStaticCard(fill: .sunTint, line: .sun) {
             VStack(alignment: .leading, spacing: DSMetrics.Spacing.xs) {
                 HStack(spacing: DSMetrics.Spacing.xxs) {
-                    DSIconView(.fix, size: iconSize, relativeTo: .caption)
+                    DSIconView(.fix, size: DSMetrics.Size.labelIcon, relativeTo: .caption)
                     Text(.features("fix.card.label"))
                 }
                 .dsFont(.label)

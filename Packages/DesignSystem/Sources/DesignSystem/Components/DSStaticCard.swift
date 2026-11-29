@@ -5,7 +5,6 @@ public struct DSStaticCard<Content: View>: View {
     private let content: Content
     private let fill: DSColor
     private let line: DSColor
-    @ScaledMetric(relativeTo: .body) private var padding = DSMetrics.Spacing.md
 
     /// - Parameters:
     ///   - fill: The card's fill. The "Jody fixed it" card uses `sunTint`.
@@ -18,7 +17,8 @@ public struct DSStaticCard<Content: View>: View {
 
     public var body: some View {
         content
-            .padding(padding)
+            // The padding does not grow with the text, so large text keeps the card's width.
+            .padding(DSMetrics.Spacing.md)
             .frame(maxWidth: .infinity, alignment: .leading)
             .background {
                 RoundedRectangle(cornerRadius: DSMetrics.Radius.card).fill(.ds(fill))

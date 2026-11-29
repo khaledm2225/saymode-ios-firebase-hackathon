@@ -44,6 +44,31 @@ final class MetricTokenTests: XCTestCase {
         XCTAssertEqual(DSMetrics.Ground.vignetteEdgeOpacity, try file.number("color.dark.ground.vignette.edgeOpacity"))
     }
 
+    func test_readableWidth_isWiderThanAnyPhone_soPhoneLayoutsStayAsDesigned() {
+        let widestPhone: CGFloat = 440
+        XCTAssertGreaterThan(DSMetrics.Layout.readableWidth, widestPhone)
+    }
+
+    func test_heroAspect_matchesTheWelcomeArtPixels() {
+        XCTAssertEqual(DSMetrics.Layout.heroAspect, 848.0 / 1134.0, accuracy: 0.0001)
+    }
+
+    func test_heroHeightShare_keepsTheWelcomeArtAtItsDesignedSize_onAPhone() {
+        // 393 by 852 points, minus the safe areas, and the art as wide as the screen padding allows.
+        let scrollHeight: CGFloat = 852 - 59 - 34
+        let designedArtWidth: CGFloat = 393 - 2 * DSMetrics.Spacing.lg
+        let widthLimit = scrollHeight * DSMetrics.Layout.heroHeightShare * DSMetrics.Layout.heroAspect
+
+        XCTAssertGreaterThanOrEqual(widthLimit, designedArtWidth)
+    }
+
+    func test_chatArtInsetShare_leavesTheQuestionMostOfThePhoneCard() {
+        let artHeight: CGFloat = 104
+        let cardTextWidth: CGFloat = 393 - 2 * DSMetrics.Spacing.lg - 2 * DSMetrics.Spacing.md
+
+        XCTAssertLessThan(artHeight * DSMetrics.Layout.chatArtInsetShare, cardTextWidth / 3)
+    }
+
     func test_spacingScale_growsInOrder() {
         let scale = [DSMetrics.Spacing.xxs, DSMetrics.Spacing.xs, DSMetrics.Spacing.sm,
                      DSMetrics.Spacing.md, DSMetrics.Spacing.lg, DSMetrics.Spacing.xl]

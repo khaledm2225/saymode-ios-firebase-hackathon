@@ -31,11 +31,11 @@ private struct DSCardButtonBody: View {
     let fill: DSColor
     let line: DSColor
     @Environment(\.isEnabled) private var isEnabled
-    @ScaledMetric(relativeTo: .body) private var padding = DSMetrics.Spacing.md
 
     var body: some View {
         configuration.label
-            .padding(padding)
+            // The padding does not grow with the text, so large text keeps the card's width.
+            .padding(DSMetrics.Spacing.md)
             .frame(maxWidth: .infinity, alignment: .leading)
             .contentShape(RoundedRectangle(cornerRadius: DSMetrics.Radius.card))
             .modifier(StickerSurface(

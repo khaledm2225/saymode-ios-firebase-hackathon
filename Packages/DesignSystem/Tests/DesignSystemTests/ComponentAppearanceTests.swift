@@ -40,6 +40,10 @@ final class StickerButtonAppearanceTests: XCTestCase {
         XCTAssertEqual(look.pressOffset(isPressed: false), 0)
     }
 
+    func test_sidePadding_isThePlainSpacingToken() {
+        XCTAssertEqual(StickerButtonAppearance.sidePadding, DSMetrics.Spacing.lg)
+    }
+
     func test_pressing_aDisabledButton_doesNotMoveIt() {
         let look = StickerButtonAppearance(kind: .primary, isEnabled: false)
         XCTAssertEqual(look.pressOffset(isPressed: true), 0)

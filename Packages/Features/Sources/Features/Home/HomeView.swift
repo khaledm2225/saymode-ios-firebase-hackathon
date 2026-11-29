@@ -35,6 +35,7 @@ struct HomeView: View {
                 progressSection
             }
             .padding(DSMetrics.Spacing.lg)
+            .dsReadableWidth()
         }
         .dsGround()
         .toolbar(.hidden, for: .navigationBar)
@@ -60,10 +61,11 @@ struct HomeView: View {
     private var chatCard: some View {
         let languageName = String(localized: plan.learningLanguage.name)
         if let message = chat.latestJodyMessage, case .jody(let source) = message.author {
-            ChatCard(question: message.text, subtitle: .features("home.chat.body.reply \(languageName)"),
+            ChatCard(question: message.text, questionLineLimit: ChatCard.replyPreviewLines,
+                     subtitle: .features("home.chat.body.reply \(languageName)"),
                      source: source, action: onOpenChat)
         } else {
-            ChatCard(question: ChatOpener.question(in: plan.learningLanguage, at: dayPart),
+            ChatCard(question: ChatOpener.question(in: plan.learningLanguage, at: dayPart), questionLineLimit: nil,
                      subtitle: dayPart.chatInvitation(in: languageName), source: nil, action: onOpenChat)
         }
     }
@@ -82,13 +84,7 @@ struct HomeView: View {
                             .dsFont(.callout)
                             .foregroundStyle(.ds(.muted))
                     } else if let summary = progress.summary {
-                        HStack {
-                            Text(summary.addedAt, format: .dateTime.day().month(.abbreviated).year())
-                                .dsFont(.caption)
-                                .foregroundStyle(.ds(.muted))
-                            Spacer()
-                            SourceBadge(source: summary.source)
-                        }
+                        ProgressStamp(date: summary.addedAt, source: summary.source)
                         Text(verbatim: summary.text)
                             .dsFont(.calloutStrong)
                             .foregroundStyle(.ds(.text))
@@ -108,33 +104,80 @@ struct HomeView: View {
     }
 }
 
+/// When the summary was written and which model wrote it. The two stack when one row is too narrow for both.
+private struct ProgressStamp: View {
+    let date: Date
+    let source: AnswerSource
+
+    var body: some View {
+        let dateText = Text(date, format: .dateTime.day().month(.abbreviated).year())
+            .dsFont(.caption)
+            .foregroundStyle(.ds(.muted))
+        ViewThatFits(in: .horizontal) {
+            HStack {
+                dateText
+                Spacer()
+                SourceBadge(source: source)
+            }
+            VStack(alignment: .leading, spacing: DSMetrics.Spacing.xxs) {
+                dateText
+                SourceBadge(source: source)
+            }
+        }
+    }
+}
+
 /// A full width card that opens one feature: an icon tile, a title, one line about it and an arrow.
+/// At accessibility text sizes the tile and the arrow move above the text, so the text gets the card's full width.
 struct FeatureCard: View {
     let icon: DSIcon
     let tileFill: DSColor
     let title: LocalizedStringResource
     let subtitle: LocalizedStringResource
     let action: () -> Void
-    @ScaledMetric(relativeTo: .body) private var arrowSize = 20
-
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     var body: some View {
         Button(action: action) {
-            HStack(spacing: DSMetrics.Spacing.sm) {
-                DSIconTile(icon, fill: tileFill)
-                VStack(alignment: .leading, spacing: DSMetrics.Spacing.xxs) {
-                    Text(title)
-                        .dsFont(.heading)
-                        .foregroundStyle(.ds(.text))
-                    Text(subtitle)
-                        .dsFont(.callout)
-                        .foregroundStyle(.ds(.muted))
+            if dynamicTypeSize.isAccessibilitySize {
+                VStack(alignment: .leading, spacing: DSMetrics.Spacing.sm) {
+                    HStack(alignment: .top, spacing: DSMetrics.Spacing.sm) {
+                        DSIconTile(icon, fill: tileFill)
+                        Spacer(minLength: 0)
+                        arrow
+                    }
+                    FeatureCardText(title: title, subtitle: subtitle)
                 }
-                .multilineTextAlignment(.leading)
-                Spacer(minLength: DSMetrics.Spacing.xs)
-                DSIconView(.arrow, size: arrowSize)
-                    .foregroundStyle(.ds(.text))
+            } else {
+                HStack(spacing: DSMetrics.Spacing.sm) {
+                    DSIconTile(icon, fill: tileFill)
+                    FeatureCardText(title: title, subtitle: subtitle)
+                    Spacer(minLength: DSMetrics.Spacing.xs)
+                    arrow
+                }
             }
         }
         .buttonStyle(.card())
+    }
+
+    private var arrow: some View {
+        DSIconView(.arrow, size: DSMetrics.Size.arrowIcon)
+            .foregroundStyle(.ds(.text))
+    }
+}
+
+private struct FeatureCardText: View {
+    let title: LocalizedStringResource
+    let subtitle: LocalizedStringResource
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: DSMetrics.Spacing.xxs) {
+            Text(title)
+                .dsFont(.heading)
+                .foregroundStyle(.ds(.text))
+            Text(subtitle)
+                .dsFont(.callout)
+                .foregroundStyle(.ds(.muted))
+        }
+        .multilineTextAlignment(.leading)
     }
 }

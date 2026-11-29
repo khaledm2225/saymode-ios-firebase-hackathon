@@ -9,8 +9,9 @@ public struct LoadingView: View {
 
     public var body: some View {
         VStack(spacing: DSMetrics.Spacing.lg) {
+            // A limit, not a fixed height: in a short window the art shrinks and the dots stay on screen.
             DSCharacterView(.hey)
-                .frame(height: artHeight)
+                .frame(maxHeight: artHeight)
             TypingDots()
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
