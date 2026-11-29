@@ -39,6 +39,7 @@ struct SettingsView: View {
                 }
             }
             .padding(DSMetrics.Spacing.lg)
+            .dsReadableWidth()
         }
         .dsGround()
         .alert(Text(.features("settings.delete.alert.title")), isPresented: $viewModel.isConfirmingDelete) {

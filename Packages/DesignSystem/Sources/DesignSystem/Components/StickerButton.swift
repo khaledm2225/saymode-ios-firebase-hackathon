@@ -37,6 +37,9 @@ struct StickerButtonAppearance: Equatable {
         castsShadow = true
     }
 
+    /// Space between the label and the capsule's ends, the same at every text size.
+    static let sidePadding = DSMetrics.Spacing.lg
+
     /// Pressing moves the button into its shadow. A button without a shadow stays still.
     func pressOffset(isPressed: Bool) -> CGFloat {
         castsShadow && isPressed ? DSMetrics.Shadow.interactive : 0
@@ -68,7 +71,6 @@ private struct StickerButtonBody: View {
     let kind: StickerButtonKind
     @Environment(\.isEnabled) private var isEnabled
     @ScaledMetric(relativeTo: .headline) private var minHeight = DSMetrics.Size.primaryButtonHeight
-    @ScaledMetric(relativeTo: .headline) private var horizontalPadding = DSMetrics.Spacing.lg
     @ScaledMetric(relativeTo: .headline) private var verticalPadding = DSMetrics.Spacing.sm
 
     var body: some View {
@@ -77,7 +79,8 @@ private struct StickerButtonBody: View {
             .dsFont(.button)
             .multilineTextAlignment(.center)
             .foregroundStyle(.ds(look.label))
-            .padding(.horizontal, horizontalPadding)
+            // The side padding stays fixed: scaled with the text, it takes the room a large label needs to stay on one line.
+            .padding(.horizontal, StickerButtonAppearance.sidePadding)
             .padding(.vertical, verticalPadding)
             .frame(maxWidth: .infinity, minHeight: minHeight)
             .contentShape(Capsule())

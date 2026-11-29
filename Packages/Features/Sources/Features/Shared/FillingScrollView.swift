@@ -12,12 +12,14 @@ struct FillingScrollView<Content: View, Footer: View>: View {
                 VStack(spacing: DSMetrics.Spacing.lg) {
                     content
                         .frame(maxWidth: .infinity, alignment: .leading)
+                        .environment(\.visibleScrollHeight, proxy.size.height)
                     Spacer(minLength: 0)
                     VStack(spacing: DSMetrics.Spacing.md) {
                         footer
                     }
                 }
                 .padding(DSMetrics.Spacing.lg)
+                .dsReadableWidth()
                 .frame(minHeight: proxy.size.height)
             }
             .scrollDismissesKeyboard(.interactively)
@@ -27,15 +29,23 @@ struct FillingScrollView<Content: View, Footer: View>: View {
     }
 }
 
+extension EnvironmentValues {
+    /// The height of the scroll view a screen sits in. A scroll view offers its content no height,
+    /// so art that must stay inside one screen reads it from here.
+    @Entry var visibleScrollHeight: CGFloat = .infinity
+}
+
 /// A button label with the kit's arrow after the words.
+/// When the words and the arrow do not fit on one line, the arrow goes and the words keep the room.
 struct ArrowLabel: View {
     let text: LocalizedStringResource
-    @ScaledMetric(relativeTo: .headline) private var iconSize = 20
-
     var body: some View {
-        HStack(spacing: DSMetrics.Spacing.xs) {
+        ViewThatFits(in: .horizontal) {
+            HStack(spacing: DSMetrics.Spacing.xs) {
+                Text(text)
+                DSIconView(.arrow, size: DSMetrics.Size.arrowIcon, relativeTo: .headline)
+            }
             Text(text)
-            DSIconView(.arrow, size: iconSize, relativeTo: .headline)
         }
     }
 }

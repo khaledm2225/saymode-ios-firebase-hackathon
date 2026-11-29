@@ -15,7 +15,7 @@ public struct ChatView: View {
 
     public var body: some View {
         VStack(spacing: 0) {
-            topBar
+            ChatTopBar(languageName: languageName, onClose: onClose)
             ScrollView {
                 LazyVStack(alignment: .leading, spacing: DSMetrics.Spacing.sm) {
                     if let startedAt = viewModel.startedAt {
@@ -35,16 +35,17 @@ public struct ChatView: View {
                     }
                 }
                 .padding(DSMetrics.Spacing.md)
+                .dsReadableWidth()
             }
             .defaultScrollAnchor(.top, for: .alignment)
             .defaultScrollAnchor(.bottom, for: .initialOffset)
             .defaultScrollAnchor(.bottom, for: .sizeChanges)
             .scrollDismissesKeyboard(.interactively)
-            composer
+            ChatComposer(viewModel: viewModel, languageName: languageName)
         }
         .dsGround()
         .task { await viewModel.open() }
-        .sheet(isPresented: $viewModel.isAskingForCloudPermission) {
+        .sheet(isPresented: $viewModel.isAskingForCloudPermission, onDismiss: { viewModel.cloudQuestionClosed() }) {
             CloudPermissionSheet(
                 onAllow: { Task { await viewModel.allowCloud() } },
                 onDecline: { viewModel.declineCloud() }
@@ -54,16 +55,6 @@ public struct ChatView: View {
 
     private var languageName: String {
         String(localized: viewModel.plan.learningLanguage.name)
-    }
-
-    private var topBar: some View {
-        HStack(spacing: DSMetrics.Spacing.sm) {
-            DSRoundIconButton(.x, label: Text(.features("chat.close")), action: onClose)
-            JodyHeader(subtitle: .features("chat.tutor \(languageName)"))
-            Spacer(minLength: 0)
-        }
-        .padding(.horizontal, DSMetrics.Spacing.md)
-        .padding(.vertical, DSMetrics.Spacing.sm)
     }
 
     private var failure: some View {
@@ -77,17 +68,52 @@ public struct ChatView: View {
             .buttonStyle(.sticker(.secondary))
         }
     }
+}
 
-    private var composer: some View {
+private extension DynamicTypeSize {
+    /// The chat's bars stop growing here, like the system's own bars, so the messages keep the screen.
+    static let largestForChatBars = DynamicTypeSize.accessibility1
+}
+
+/// The bar above the messages: the Close button and who the user is talking to.
+private struct ChatTopBar: View {
+    let languageName: String
+    let onClose: () -> Void
+
+    var body: some View {
+        HStack(spacing: DSMetrics.Spacing.sm) {
+            DSRoundIconButton(.x, label: Text(.features("chat.close")), action: onClose)
+            JodyHeader(subtitle: .features("chat.tutor \(languageName)"))
+            Spacer(minLength: 0)
+        }
+        .padding(.horizontal, DSMetrics.Spacing.md)
+        .padding(.vertical, DSMetrics.Spacing.sm)
+        .dsReadableWidth()
+        .dynamicTypeSize(...DynamicTypeSize.largestForChatBars)
+    }
+}
+
+/// The bar under the messages: the draft field and the Send button.
+private struct ChatComposer: View {
+    @Bindable var viewModel: ChatViewModel
+    let languageName: String
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
+    /// How many lines the draft may grow to before it scrolls inside the field.
+    private static let draftLines = 1...4
+    /// Fewer lines at accessibility text sizes, where each line is tall and the keyboard is open.
+    private static let draftLinesAtAccessibilitySizes = 1...2
+
+    var body: some View {
         VStack(alignment: .leading, spacing: DSMetrics.Spacing.xs) {
             if viewModel.isDraftTooLong {
                 FailureLine(text: .features("chat.error.tooLong \(ChatWithJodyUseCase.maxMessageLength)"))
             }
-            HStack(alignment: .bottom, spacing: DSMetrics.Spacing.sm) {
+            fieldAndSendLayout {
                 TextField(text: $viewModel.draft, axis: .vertical) {
                     Text(.features("chat.field \(languageName)"))
                 }
-                .lineLimit(1...4)
+                .lineLimit(draftLineLimit)
                 .autocorrectionDisabled()
                 .dsInputField()
                 DSRoundIconButton(.arrow, label: Text(.features("chat.send")), isProminent: true, iconRotation: .degrees(-90)) {
@@ -95,14 +121,27 @@ public struct ChatView: View {
                 }
                 .disabled(!viewModel.canSend)
                 .padding(.bottom, DSMetrics.Spacing.xxs)
+                .dynamicTypeSize(...DynamicTypeSize.largestForChatBars)
             }
         }
         .padding(DSMetrics.Spacing.md)
+        .dsReadableWidth()
         .overlay(alignment: .top) {
             Rectangle()
                 .fill(.ds(.edge))
                 .frame(height: DSMetrics.Stroke.interactive)
         }
+    }
+
+    private var draftLineLimit: ClosedRange<Int> {
+        dynamicTypeSize.isAccessibilitySize ? Self.draftLinesAtAccessibilitySizes : Self.draftLines
+    }
+
+    /// At accessibility text sizes Send sits under the field, so the draft keeps the full width.
+    private var fieldAndSendLayout: AnyLayout {
+        dynamicTypeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .trailing, spacing: DSMetrics.Spacing.xs))
+            : AnyLayout(HStackLayout(alignment: .bottom, spacing: DSMetrics.Spacing.sm))
     }
 }
 
@@ -110,10 +149,14 @@ public struct ChatView: View {
 private struct JodyHeader: View {
     let subtitle: LocalizedStringResource
     @ScaledMetric(relativeTo: .body) private var faceSize = 44
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
         HStack(spacing: DSMetrics.Spacing.sm) {
-            JodyFace(size: faceSize)
+            // The face is decoration. At accessibility text sizes its width goes to the name.
+            if !dynamicTypeSize.isAccessibilitySize {
+                JodyFace(size: faceSize)
+            }
             VStack(alignment: .leading, spacing: 0) {
                 Text(.features("chat.name"))
                     .dsFont(.heading)
@@ -177,13 +220,11 @@ private struct Bubble: View {
 /// "Jody fixed it" inside the chat: what the user wrote, the better words and the reason.
 private struct ChatFixCard: View {
     let fix: MistakeFix
-    @ScaledMetric(relativeTo: .caption) private var iconSize = 15
-
     var body: some View {
         DSStaticCard(fill: .sunTint, line: .sun) {
             VStack(alignment: .leading, spacing: DSMetrics.Spacing.xs) {
                 HStack(spacing: DSMetrics.Spacing.xxs) {
-                    DSIconView(.fix, size: iconSize, relativeTo: .caption)
+                    DSIconView(.fix, size: DSMetrics.Size.labelIcon, relativeTo: .caption)
                     Text(.features("fix.card.label"))
                 }
                 .dsFont(.label)

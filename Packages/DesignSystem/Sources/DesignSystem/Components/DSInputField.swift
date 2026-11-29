@@ -8,7 +8,6 @@ public extension View {
 }
 
 private struct DSInputFieldModifier: ViewModifier {
-    @ScaledMetric(relativeTo: .body) private var horizontalPadding = DSMetrics.Spacing.md
     @ScaledMetric(relativeTo: .body) private var verticalPadding = DSMetrics.Spacing.md
     @ScaledMetric(relativeTo: .body) private var minHeight = DSMetrics.Size.primaryButtonHeight
 
@@ -17,7 +16,7 @@ private struct DSInputFieldModifier: ViewModifier {
             .dsFont(.bodyStrong)
             .foregroundStyle(.ds(.text))
             .tint(.ds(.sun))
-            .padding(.horizontal, horizontalPadding)
+            .padding(.horizontal, DSMetrics.Spacing.md)
             .padding(.vertical, verticalPadding)
             .frame(maxWidth: .infinity, minHeight: minHeight, alignment: .leading)
             .background {

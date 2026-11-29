@@ -37,6 +37,7 @@ public final class ChatViewModel {
     public private(set) var isDraftTooLong = false
     /// True while the page asks whether the text may go to the cloud model.
     public var isAskingForCloudPermission = false
+    private var isCloudQuestionUnanswered = false
 
     public let plan: LearnerPlan
     private let useCase: ChatWithJodyUseCase
@@ -98,13 +99,22 @@ public final class ChatViewModel {
     /// The user said yes to the cloud. The choice is saved, and Jody answers the waiting message.
     public func allowCloud() async {
         consent.allowCloud()
+        isCloudQuestionUnanswered = false
         isAskingForCloudPermission = false
         await askJody()
     }
 
     public func declineCloud() {
+        isCloudQuestionUnanswered = false
         isAskingForCloudPermission = false
         didFailToAnswer = true
+    }
+
+    /// The sheet went away. A swipe closes it without a tap on either button,
+    /// and that counts as a no, so the chat shows the retry line and is never left empty.
+    public func cloudQuestionClosed() {
+        guard isCloudQuestionUnanswered else { return }
+        declineCloud()
     }
 
     /// Gets Jody's next message: her opening when the chat is empty, her reply otherwise.
@@ -125,6 +135,7 @@ public final class ChatViewModel {
                 entries.append(.message(reply.message))
             }
         } catch AnswerError.cloudPermissionNeeded {
+            isCloudQuestionUnanswered = true
             isAskingForCloudPermission = true
         } catch {
             didFailToAnswer = true

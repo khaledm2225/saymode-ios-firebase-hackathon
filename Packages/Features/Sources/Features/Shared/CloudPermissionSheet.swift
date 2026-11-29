@@ -30,6 +30,7 @@ struct CloudPermissionSheet: View {
                     .buttonStyle(.sticker(.secondary))
             }
             .padding(DSMetrics.Spacing.lg)
+            .dsReadableWidth()
         }
         .dsGround()
         .presentationDetents([.large])

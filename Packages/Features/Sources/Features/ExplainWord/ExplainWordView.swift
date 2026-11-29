@@ -30,6 +30,7 @@ public struct ExplainWordView: View {
                 answer
             }
             .padding(DSMetrics.Spacing.lg)
+            .dsReadableWidth()
         }
         .scrollDismissesKeyboard(.interactively)
         .dsGround()

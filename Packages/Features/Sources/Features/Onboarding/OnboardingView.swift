@@ -73,12 +73,18 @@ private struct WelcomeHero: View {
     }
 
     private static let designWidth: CGFloat = 340
+    @Environment(\.visibleScrollHeight) private var visibleScrollHeight
     private static let greetings = [
         Greeting(text: "Hola", center: UnitPoint(x: 0.188, y: 0.134)),
         Greeting(text: "Hello", center: UnitPoint(x: 0.562, y: 0.092)),
         Greeting(text: "Bonjour", center: UnitPoint(x: 0.826, y: 0.229)),
         Greeting(text: "Hallo", center: UnitPoint(x: 0.103, y: 0.352))
     ]
+
+    /// The art keeps its shape, so a limit on its height is a limit on its width.
+    private var widthLimit: CGFloat {
+        visibleScrollHeight * DSMetrics.Layout.heroHeightShare * DSMetrics.Layout.heroAspect
+    }
 
     var body: some View {
         DSCharacterView(.welcomeHero)
@@ -104,6 +110,8 @@ private struct WelcomeHero: View {
                 }
                 .accessibilityHidden(true)
             }
+            // The sun circle and the greetings are attached above, so they follow the fitted art.
+            .frame(maxWidth: widthLimit)
             .frame(maxWidth: .infinity)
     }
 }
@@ -128,6 +136,10 @@ private struct NameStep: View {
             .textContentType(.givenName)
             .autocorrectionDisabled()
             .submitLabel(.continue)
+            .onSubmit {
+                guard viewModel.canContinue(from: .name) else { return }
+                Task { await coordinator.advance(from: .name) }
+            }
             .dsInputField()
             DSCharacterView(.hey)
                 .frame(height: artHeight)
@@ -280,10 +292,7 @@ private struct OnboardingStepScreen<Content: View, ExtraButton: View>: View {
     var body: some View {
         FillingScrollView {
             VStack(alignment: .leading, spacing: DSMetrics.Spacing.md) {
-                HStack(spacing: DSMetrics.Spacing.sm) {
-                    DSBackButton(action: coordinator.goBack)
-                    SegmentedProgressBar(current: step.rawValue, total: OnboardingStep.allCases.count)
-                }
+                OnboardingStepHeader(step: step, onBack: coordinator.goBack)
                 if let jodyLine {
                     JodySays(line: jodyLine)
                 }
@@ -307,6 +316,24 @@ private struct OnboardingStepScreen<Content: View, ExtraButton: View>: View {
             .buttonStyle(.sticker(.primary))
             .disabled(!viewModel.canContinue(from: step))
             extraButton
+        }
+    }
+}
+
+/// The back button and the progress bar. At accessibility text sizes the bar takes its own row,
+/// so the large back button does not squeeze its segments.
+private struct OnboardingStepHeader: View {
+    let step: OnboardingStep
+    let onBack: () -> Void
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
+    var body: some View {
+        let layout = dynamicTypeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: DSMetrics.Spacing.sm))
+            : AnyLayout(HStackLayout(spacing: DSMetrics.Spacing.sm))
+        layout {
+            DSBackButton(action: onBack)
+            SegmentedProgressBar(current: step.rawValue, total: OnboardingStep.allCases.count)
         }
     }
 }
