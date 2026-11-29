@@ -46,9 +46,13 @@ public struct HybridSentenceFixer: SentenceFixing {
 
 extension HybridSentenceFixer {
     /// The fixer the app uses: Apple's on-device model first, then the cloud model it is given.
-    public init(cloudModel: some LanguageModel, consent: any CloudConsent) {
+    /// The cloud model is asked for on every request, so the app can change it while running.
+    public init<CloudModel: LanguageModel>(
+        cloudModel: @escaping @Sendable () async throws -> CloudModel,
+        consent: any CloudConsent
+    ) {
         self.init(
-            onDeviceEngine: ModelSentenceFixEngine(model: SystemLanguageModel.default),
+            onDeviceEngine: ModelSentenceFixEngine { SystemLanguageModel.default },
             cloudEngine: ModelSentenceFixEngine(model: cloudModel),
             availability: AppleOnDeviceAvailability(),
             consent: consent
