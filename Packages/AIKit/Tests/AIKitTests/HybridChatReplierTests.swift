@@ -17,11 +17,12 @@ final class HybridChatReplierTests: XCTestCase {
 
         XCTAssertEqual(message.text, "¡Buenos días, Sarah! ¿Qué tal tu mañana?")
         XCTAssertEqual(message.author, .jody(.onDevice))
-        XCTAssertEqual(engine.prompts, ["It is the morning for the learner. Start the chat."])
+        XCTAssertEqual(engine.prompts, ["Start the chat. Greet the learner and ask one question about their morning. Do not say what time it is."])
     }
 
     func test_reply_returnsJodysMessageAndTheFix() async throws {
-        let engine = EngineSpy(answering: ReplyDraft.withMistake)
+        let engine = EngineSpy(answering: ReplyDraft.sample)
+        engine.otherAnswers = [FixDraft.sample]
 
         let reply = try await makeReplier(onDeviceEngine: engine).reply(to: history, for: plan)
 
@@ -31,35 +32,36 @@ final class HybridChatReplierTests: XCTestCase {
     }
 
     func test_reply_hasNoFix_whenTheMessageHadNoMistake() async throws {
-        let engine = EngineSpy(answering: ReplyDraft(mistake: "", correction: "", reason: "", reply: "¡Qué bien!"))
+        let engine = EngineSpy(answering: ReplyDraft.sample)
+        engine.otherAnswers = [FixDraft(correctedSentence: "Hoy voy al gimnasio.", mistake: "", reason: "")]
 
         let reply = try await makeReplier(onDeviceEngine: engine).reply(to: history, for: plan)
 
         XCTAssertNil(reply.fix)
     }
 
-    func test_reply_hasNoFix_whenTheCorrectionIsTheSameWords() async throws {
-        let engine = EngineSpy(answering: ReplyDraft(mistake: "voy", correction: "voy", reason: "", reply: "¡Qué bien!"))
+    func test_reply_stillComes_whenTheFixFails() async throws {
+        let engine = EngineSpy(answering: ReplyDraft.sample)
 
         let reply = try await makeReplier(onDeviceEngine: engine).reply(to: history, for: plan)
 
         XCTAssertNil(reply.fix)
+        XCTAssertEqual(reply.message.text, ReplyDraft.sample.reply)
     }
 
     func test_reply_sendsTheChatInThePrompt_andTheRulesInTheInstructions() async throws {
-        let engine = EngineSpy(answering: ReplyDraft.withMistake)
+        let engine = EngineSpy(answering: ReplyDraft.sample)
 
         _ = try await makeReplier(onDeviceEngine: engine).reply(to: history, for: plan)
 
-        XCTAssertEqual(engine.prompts, [
-            "The chat so far:\nJody: ¿Qué tal tu mañana?\nLearner: Hoy voy a el gimnasio.\nWrite Jody's next message."
-        ])
-        XCTAssertFalse(engine.instructions[0].contains("gimnasio"))
-        XCTAssertTrue(engine.instructions[0].contains("The learner's name is Sarah."))
+        let chatPrompt = "The chat so far:\nJody: ¿Qué tal tu mañana?\nLearner: Hoy voy a el gimnasio.\nWrite Jody's next message."
+        XCTAssertTrue(engine.prompts.contains(chatPrompt))
+        XCTAssertTrue(engine.instructions.allSatisfy { !$0.contains("gimnasio") })
+        XCTAssertTrue(engine.instructions.contains { $0.contains("The learner's name is Sarah.") })
     }
 
     func test_reply_retriesInCloud_whenTheOnDeviceReplyIsEmpty() async throws {
-        let engine = EngineSpy(answering: ReplyDraft(mistake: "", correction: "", reason: "", reply: " "))
+        let engine = EngineSpy(answering: ReplyDraft(reply: " "))
 
         let reply = try await makeReplier(onDeviceEngine: engine).reply(to: history, for: plan)
 
@@ -67,15 +69,10 @@ final class HybridChatReplierTests: XCTestCase {
     }
 
     private func makeReplier(onDeviceEngine: EngineSpy) -> HybridChatReplier {
-        HybridChatReplier(generator: .make(onDeviceEngine: onDeviceEngine, cloudEngine: EngineSpy(answering: ReplyDraft.withMistake)))
+        HybridChatReplier(generator: .make(onDeviceEngine: onDeviceEngine, cloudEngine: EngineSpy(answering: ReplyDraft.sample)))
     }
 }
 
 extension ReplyDraft {
-    static let withMistake = ReplyDraft(
-        mistake: "voy a el gimnasio",
-        correction: "voy al gimnasio",
-        reason: "In Spanish, a + el (the) joins into al.",
-        reply: "¡Qué bien! ¿Vas al gimnasio todos los días?"
-    )
+    static let sample = ReplyDraft(reply: "¡Qué bien! ¿Vas al gimnasio todos los días?")
 }

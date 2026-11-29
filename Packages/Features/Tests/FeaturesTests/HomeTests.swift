@@ -31,4 +31,29 @@ final class HomeCoordinatorTests: XCTestCase {
 
         XCTAssertTrue(coordinator.path.isEmpty)
     }
+
+    func test_openChat_thenCloseChat_showsAndHidesTheChat() {
+        let coordinator = HomeCoordinator()
+
+        coordinator.openChat()
+        XCTAssertTrue(coordinator.isChatOpen)
+
+        coordinator.closeChat()
+        XCTAssertFalse(coordinator.isChatOpen)
+    }
+}
+
+final class ChatOpenerTests: XCTestCase {
+    func test_question_isWrittenInTheLanguageBeingLearned() {
+        XCTAssertEqual(ChatOpener.question(in: .spanish, at: .morning), "¿Qué tal tu mañana?")
+        XCTAssertEqual(ChatOpener.question(in: .english, at: .evening), "How is your evening going?")
+    }
+
+    func test_question_existsForEveryLanguageAndDayPart() {
+        for language in Language.allCases {
+            for dayPart in [DayPart.morning, .afternoon, .evening] {
+                XCTAssertFalse(ChatOpener.question(in: language, at: dayPart).isEmpty)
+            }
+        }
+    }
 }

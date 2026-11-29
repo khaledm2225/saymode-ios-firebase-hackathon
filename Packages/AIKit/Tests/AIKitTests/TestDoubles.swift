@@ -6,6 +6,8 @@ import FoundationModels
 @MainActor
 final class EngineSpy: GenerationEngine {
     var result: Result<any Sendable, Error>
+    /// More answers, for a feature that asks the model for two kinds of answer.
+    var otherAnswers: [any Sendable] = []
     private(set) var prompts: [String] = []
     private(set) var instructions: [String] = []
 
@@ -20,7 +22,8 @@ final class EngineSpy: GenerationEngine {
     ) async throws -> Content {
         self.instructions.append(instructions)
         prompts.append(prompt)
-        guard let answer = try result.get() as? Content else { throw SampleError() }
+        let answers = [try result.get()] + otherAnswers
+        guard let answer = answers.lazy.compactMap({ $0 as? Content }).first else { throw SampleError() }
         return answer
     }
 }
