@@ -11,7 +11,7 @@ struct HybridSentenceFixer: SentenceFixing {
             instructions: FixPrompt.instructions(for: request),
             prompt: FixPrompt.prompt(for: request),
             languages: [request.learningLanguage, request.ownLanguage],
-            isUsable: { !$0.correctedSentence.isBlank }
+            isUsable: { !$0.correctedSentence.isBlank && !$0.isRunaway }
         )
         return SentenceFix(
             correctedSentence: answer.content.correctedSentence,
@@ -34,4 +34,12 @@ struct FixDraft: Equatable, Sendable {
 
     @Guide(description: "One short sentence, in the learner's own language, that explains the mistake. Empty when there was none.")
     let reason: String
+}
+
+extension FixDraft {
+    /// The corrected sentence can be as long as what the user wrote, so it gets the same cap as their text.
+    var isRunaway: Bool {
+        correctedSentence.isRunaway(maxLength: FixSentenceUseCase.maxSentenceLength + 100)
+            || reason.isRunaway(maxLength: 300)
+    }
 }
