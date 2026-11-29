@@ -20,6 +20,9 @@
     }, {
       "kind": "local",
       "path": "Packages/Domain",
+    }, {
+      "kind": "local",
+      "path": "Packages/FirebaseKit",
     },
   ],
   "files": [
@@ -54,6 +57,9 @@
           "build-phase": { "build-phase": "frameworks" },
         }, {
           "product-name": "Domain",
+          "build-phase": { "build-phase": "frameworks" },
+        }, {
+          "product-name": "FirebaseKit",
           "build-phase": { "build-phase": "frameworks" },
         },
       ],
