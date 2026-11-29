@@ -13,6 +13,7 @@ struct CompositionRoot {
     private let consent: any CloudConsent = UserDefaultsCloudConsent()
     private let planStore: any LearnerPlanStoring
     private let progressStore: any ProgressStoring
+    private let account: any UserAccount
     private let tutorAI: TutorAI
 
     init() {
@@ -20,9 +21,11 @@ struct CompositionRoot {
         let localPlanStore = LocalLearnerPlanStore.requested()
         planStore = localPlanStore ?? FirestoreLearnerPlanStore()
         progressStore = localPlanStore == nil ? FirestoreProgressStore() : LocalProgressStore()
+        account = localPlanStore == nil ? FirebaseUserAccount() : LocalUserAccount()
         #else
         planStore = FirestoreLearnerPlanStore()
         progressStore = FirestoreProgressStore()
+        account = FirebaseUserAccount()
         #endif
         tutorAI = TutorAI(cloudModel: { try await CloudModel.gemini() }, consent: consent)
     }
@@ -61,6 +64,13 @@ struct CompositionRoot {
         ProgressViewModel(
             useCase: SummarizeProgressUseCase(summarizer: tutorAI.progressSummarizer, store: progressStore),
             plan: plan
+        )
+    }
+
+    func makeSettingsViewModel(onDeleted: @escaping () -> Void) -> SettingsViewModel {
+        SettingsViewModel(
+            useCase: DeleteMyDataUseCase(planStore: planStore, progressStore: progressStore, account: account, consent: consent),
+            onDeleted: onDeleted
         )
     }
 }

@@ -1,3 +1,4 @@
+import Domain
 import FirebaseAuth
 
 /// Gives the user a hidden ID with no screen, no email and no password.
@@ -18,4 +19,14 @@ extension SilentSignIn {
         signedInUserID: { Auth.auth().currentUser?.uid },
         signInAnonymously: { try await Auth.auth().signInAnonymously().user.uid }
     )
+}
+
+/// The user's hidden Firebase account.
+public struct FirebaseUserAccount: UserAccount {
+    public init() {}
+
+    /// Deletes the anonymous user. The next thing the app saves gets a new hidden ID.
+    public func delete() async throws {
+        try await Auth.auth().currentUser?.delete()
+    }
 }

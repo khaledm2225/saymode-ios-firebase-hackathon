@@ -32,4 +32,9 @@ public final class AppCoordinator {
     public func finishOnboarding(with plan: LearnerPlan) {
         stage = .home(plan)
     }
+
+    /// The user deleted their data, so the app starts again like a new install.
+    public func dataDeleted() {
+        stage = .onboarding
+    }
 }

@@ -99,5 +99,12 @@
   "home.chat.body.evening %@": "Jody is asking about your evening. Answer in %@.",
   "home.chat.body.reply %@": "Jody is waiting for your answer in %@.",
   "home.progress.error": "Jody couldn't save your progress. Check your connection.",
-  "home.progress.writing": "Jody is writing your progress."
+  "home.progress.writing": "Jody is writing your progress.",
+  "settings.delete.title": "Delete my data",
+  "settings.delete.body": "Removes your answers and your progress for good.",
+  "settings.delete.alert.title": "Delete your data?",
+  "settings.delete.alert.message": "This deletes your answers and your progress. It can't be undone.",
+  "settings.delete.alert.confirm": "Delete",
+  "settings.delete.alert.cancel": "Cancel",
+  "settings.delete.error": "Jody couldn't delete your data. Check your connection and try again."
 }

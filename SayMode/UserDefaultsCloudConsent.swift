@@ -12,4 +12,8 @@ nonisolated struct UserDefaultsCloudConsent: CloudConsent {
     func allowCloud() {
         UserDefaults.standard.set(true, forKey: Self.key)
     }
+
+    func forgetChoice() {
+        UserDefaults.standard.removeObject(forKey: Self.key)
+    }
 }

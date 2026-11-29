@@ -9,16 +9,19 @@ public struct MainTabView<Destination: View>: View {
     private let privacyPolicyURL: URL
     @State private var chat: ChatViewModel
     @State private var progress: ProgressViewModel
+    private let settings: SettingsViewModel
     @State private var coordinator: HomeCoordinator
     private let destination: (HomeRoute, HomeCoordinator) -> Destination
 
     public init(plan: LearnerPlan, privacyPolicyURL: URL, chat: ChatViewModel, progress: ProgressViewModel,
+                settings: SettingsViewModel,
                 coordinator: HomeCoordinator,
                 @ViewBuilder destination: @escaping (HomeRoute, HomeCoordinator) -> Destination) {
         self.plan = plan
         self.privacyPolicyURL = privacyPolicyURL
         _chat = State(initialValue: chat)
         _progress = State(initialValue: progress)
+        self.settings = settings
         _coordinator = State(initialValue: coordinator)
         self.destination = destination
     }
@@ -36,7 +39,7 @@ public struct MainTabView<Destination: View>: View {
                 Label { Text(.features("tab.home")) } icon: { DSTabIcon.home.image }
             }
             Tab {
-                SettingsView(privacyPolicyURL: privacyPolicyURL)
+                SettingsView(viewModel: settings, privacyPolicyURL: privacyPolicyURL)
             } label: {
                 Label { Text(.features("tab.settings")) } icon: { DSTabIcon.settings.image }
             }

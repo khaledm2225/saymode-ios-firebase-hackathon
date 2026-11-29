@@ -44,4 +44,5 @@ public protocol LearnerPlanStoring: Sendable {
     func save(_ plan: LearnerPlan) async throws
     /// Nil when the user has not finished onboarding yet.
     func savedPlan() async throws -> LearnerPlan?
+    func deletePlan() async throws
 }
