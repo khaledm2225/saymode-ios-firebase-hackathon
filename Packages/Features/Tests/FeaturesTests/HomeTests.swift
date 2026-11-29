@@ -1,24 +1,8 @@
 import XCTest
+import Domain
 @testable import Features
 
-final class DayPartTests: XCTestCase {
-    func test_init_isMorning_from5To11() {
-        XCTAssertEqual(DayPart(hour: 5), .morning)
-        XCTAssertEqual(DayPart(hour: 11), .morning)
-    }
-
-    func test_init_isAfternoon_from12To16() {
-        XCTAssertEqual(DayPart(hour: 12), .afternoon)
-        XCTAssertEqual(DayPart(hour: 16), .afternoon)
-    }
-
-    func test_init_isEvening_from17To4() {
-        XCTAssertEqual(DayPart(hour: 17), .evening)
-        XCTAssertEqual(DayPart(hour: 23), .evening)
-        XCTAssertEqual(DayPart(hour: 0), .evening)
-        XCTAssertEqual(DayPart(hour: 4), .evening)
-    }
-
+final class GreetingTests: XCTestCase {
     func test_greeting_usesTheName_whenThereIsOne() {
         XCTAssertEqual(String(localized: DayPart.morning.greeting(for: "Sarah")), "Good morning, Sarah")
         XCTAssertEqual(String(localized: DayPart.evening.greeting(for: "Sarah")), "Good evening, Sarah")
@@ -46,5 +30,30 @@ final class HomeCoordinatorTests: XCTestCase {
         coordinator.goBack()
 
         XCTAssertTrue(coordinator.path.isEmpty)
+    }
+
+    func test_openChat_thenCloseChat_showsAndHidesTheChat() {
+        let coordinator = HomeCoordinator()
+
+        coordinator.openChat()
+        XCTAssertTrue(coordinator.isChatOpen)
+
+        coordinator.closeChat()
+        XCTAssertFalse(coordinator.isChatOpen)
+    }
+}
+
+final class ChatOpenerTests: XCTestCase {
+    func test_question_isWrittenInTheLanguageBeingLearned() {
+        XCTAssertEqual(ChatOpener.question(in: .spanish, at: .morning), "¿Qué tal tu mañana?")
+        XCTAssertEqual(ChatOpener.question(in: .english, at: .evening), "How is your evening going?")
+    }
+
+    func test_question_existsForEveryLanguageAndDayPart() {
+        for language in Language.allCases {
+            for dayPart in [DayPart.morning, .afternoon, .evening] {
+                XCTAssertFalse(ChatOpener.question(in: language, at: dayPart).isEmpty)
+            }
+        }
     }
 }

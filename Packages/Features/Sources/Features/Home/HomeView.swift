@@ -5,6 +5,8 @@ import SwiftUI
 /// Home: the greeting, one card per feature, and the user's progress.
 struct HomeView: View {
     let plan: LearnerPlan
+    let chat: ChatViewModel
+    let onOpenChat: () -> Void
     let onOpen: (HomeRoute) -> Void
     @State private var dayPart = DayPart(date: .now)
 
@@ -12,6 +14,7 @@ struct HomeView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: DSMetrics.Spacing.md) {
                 header
+                chatCard
                 FeatureCard(
                     icon: .fix,
                     tileFill: .bubblegum,
@@ -48,6 +51,19 @@ struct HomeView: View {
                 .foregroundStyle(.ds(.muted))
         }
         .padding(.bottom, DSMetrics.Spacing.xs)
+    }
+
+    /// Before the chat starts the card shows a ready question. After that it shows Jody's latest message.
+    @ViewBuilder
+    private var chatCard: some View {
+        let languageName = String(localized: plan.learningLanguage.name)
+        if let message = chat.latestJodyMessage, case .jody(let source) = message.author {
+            ChatCard(question: message.text, subtitle: .features("home.chat.body.reply \(languageName)"),
+                     source: source, action: onOpenChat)
+        } else {
+            ChatCard(question: ChatOpener.question(in: plan.learningLanguage, at: dayPart),
+                     subtitle: dayPart.chatInvitation(in: languageName), source: nil, action: onOpenChat)
+        }
     }
 
     private var progress: some View {

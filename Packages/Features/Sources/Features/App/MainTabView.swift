@@ -7,13 +7,15 @@ import SwiftUI
 public struct MainTabView<Destination: View>: View {
     private let plan: LearnerPlan
     private let privacyPolicyURL: URL
+    @State private var chat: ChatViewModel
     @State private var coordinator: HomeCoordinator
     private let destination: (HomeRoute, HomeCoordinator) -> Destination
 
-    public init(plan: LearnerPlan, privacyPolicyURL: URL, coordinator: HomeCoordinator,
+    public init(plan: LearnerPlan, privacyPolicyURL: URL, chat: ChatViewModel, coordinator: HomeCoordinator,
                 @ViewBuilder destination: @escaping (HomeRoute, HomeCoordinator) -> Destination) {
         self.plan = plan
         self.privacyPolicyURL = privacyPolicyURL
+        _chat = State(initialValue: chat)
         _coordinator = State(initialValue: coordinator)
         self.destination = destination
     }
@@ -22,7 +24,7 @@ public struct MainTabView<Destination: View>: View {
         TabView {
             Tab {
                 NavigationStack(path: $coordinator.path) {
-                    HomeView(plan: plan, onOpen: coordinator.open)
+                    HomeView(plan: plan, chat: chat, onOpenChat: coordinator.openChat, onOpen: coordinator.open)
                         .navigationDestination(for: HomeRoute.self) { route in
                             destination(route, coordinator)
                         }
@@ -37,5 +39,8 @@ public struct MainTabView<Destination: View>: View {
             }
         }
         .tint(.ds(.text))
+        .fullScreenCover(isPresented: $coordinator.isChatOpen) {
+            ChatView(viewModel: chat, onClose: coordinator.closeChat)
+        }
     }
 }

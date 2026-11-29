@@ -82,5 +82,20 @@
   "word.button": "Explain it",
   "word.error.tooLong %lld": "That word is too long. Keep it under %lld characters.",
   "word.error.couldNotExplain": "Jody couldn't explain it. Try again.",
-  "home.word.body": "Its meaning, an example and how to say it."
+  "home.word.body": "Its meaning, an example and how to say it.",
+  "chat.close": "Close",
+  "chat.send": "Send",
+  "chat.name": "Jody",
+  "chat.tutor %@": "Your %@ tutor",
+  "chat.today %@": "Today %@",
+  "chat.field %@": "Message Jody in %@",
+  "chat.fix.better": "Better",
+  "chat.error": "Jody couldn't answer.",
+  "chat.retry": "Try again",
+  "chat.error.tooLong %lld": "That message is too long. Keep it under %lld characters.",
+  "home.chat.label": "TODAY'S CHAT",
+  "home.chat.body.morning %@": "Jody is asking about your morning. Answer in %@.",
+  "home.chat.body.afternoon %@": "Jody is asking about your afternoon. Answer in %@.",
+  "home.chat.body.evening %@": "Jody is asking about your evening. Answer in %@.",
+  "home.chat.body.reply %@": "Jody is waiting for your answer in %@."
 }

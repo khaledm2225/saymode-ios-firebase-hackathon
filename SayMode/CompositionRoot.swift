@@ -48,4 +48,8 @@ struct CompositionRoot {
             ownLanguage: plan.ownLanguage
         )
     }
+
+    func makeChatViewModel(for plan: LearnerPlan) -> ChatViewModel {
+        ChatViewModel(useCase: ChatWithJodyUseCase(replier: tutorAI.chatReplier), consent: consent, plan: plan)
+    }
 }

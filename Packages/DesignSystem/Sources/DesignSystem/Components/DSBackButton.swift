@@ -17,6 +17,35 @@ public struct DSBackButton: View {
     }
 }
 
+/// A round button with one kit icon: the chat's Close and Send buttons.
+/// A prominent one is filled with bubblegum, like a main action.
+public struct DSRoundIconButton: View {
+    private let icon: DSIcon
+    private let label: Text
+    private let isProminent: Bool
+    private let iconRotation: Angle
+    private let action: () -> Void
+
+    /// - Parameter iconRotation: Turns the icon only, for example the kit's arrow turned up for Send.
+    public init(_ icon: DSIcon, label: Text, isProminent: Bool = false, iconRotation: Angle = .zero,
+                action: @escaping () -> Void) {
+        self.icon = icon
+        self.label = label
+        self.isProminent = isProminent
+        self.iconRotation = iconRotation
+        self.action = action
+    }
+
+    public var body: some View {
+        Button(action: action) {
+            DSIconView(icon)
+                .rotationEffect(iconRotation)
+        }
+        .buttonStyle(RoundStickerButtonStyle(isProminent: isProminent))
+        .accessibilityLabel(label)
+    }
+}
+
 /// The colors and shadow a round sticker button uses. Disabled: no shadow, so it does not look tappable.
 struct RoundStickerAppearance: Equatable {
     let fill: DSColor
@@ -24,10 +53,11 @@ struct RoundStickerAppearance: Equatable {
     let label: DSColor
     let castsShadow: Bool
 
-    init(isEnabled: Bool) {
-        fill = .raised
-        line = isEnabled ? .line : .edge
-        label = isEnabled ? .text : .muted
+    init(isEnabled: Bool, isProminent: Bool = false) {
+        let isFilled = isEnabled && isProminent
+        fill = isFilled ? .bubblegum : .raised
+        line = isFilled ? .ink : isEnabled ? .line : .edge
+        label = isFilled ? .ink : isEnabled ? .text : .muted
         castsShadow = isEnabled
     }
 
@@ -38,23 +68,26 @@ struct RoundStickerAppearance: Equatable {
 
 /// A circle with a raised fill, the theme's line and a small shadow that the button presses into.
 struct RoundStickerButtonStyle: ButtonStyle {
+    var isProminent = false
+
     /// The circle grows with Dynamic Type but never drops below Apple's minimum hit target.
     nonisolated static func hitDiameter(scaled: CGFloat) -> CGFloat {
         max(scaled, DSMetrics.Size.minTouchTarget)
     }
 
     func makeBody(configuration: Configuration) -> some View {
-        RoundStickerButtonBody(configuration: configuration)
+        RoundStickerButtonBody(configuration: configuration, isProminent: isProminent)
     }
 }
 
 private struct RoundStickerButtonBody: View {
     let configuration: ButtonStyleConfiguration
+    let isProminent: Bool
     @Environment(\.isEnabled) private var isEnabled
     @ScaledMetric(relativeTo: .body) private var scaledDiameter = DSMetrics.Size.minTouchTarget
 
     var body: some View {
-        let look = RoundStickerAppearance(isEnabled: isEnabled)
+        let look = RoundStickerAppearance(isEnabled: isEnabled, isProminent: isProminent)
         let diameter = RoundStickerButtonStyle.hitDiameter(scaled: scaledDiameter)
         configuration.label
             .foregroundStyle(.ds(look.label))

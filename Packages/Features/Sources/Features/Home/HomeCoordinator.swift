@@ -11,6 +11,8 @@ public enum HomeRoute: Hashable, Sendable {
 @Observable
 public final class HomeCoordinator {
     public var path: [HomeRoute] = []
+    /// The chat opens full screen over the tab bar, so it is not part of the path.
+    public var isChatOpen = false
 
     public init() {}
 
@@ -21,5 +23,13 @@ public final class HomeCoordinator {
     public func goBack() {
         guard !path.isEmpty else { return }
         path.removeLast()
+    }
+
+    public func openChat() {
+        isChatOpen = true
+    }
+
+    public func closeChat() {
+        isChatOpen = false
     }
 }
