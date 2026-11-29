@@ -6,10 +6,15 @@
 //
 
 import DesignSystem
+import FirebaseKit
 import SwiftUI
 
 @main
 struct SayModeApp: App {
+    init() {
+        FirebaseSetup.start()
+    }
+
     var body: some Scene {
         WindowGroup {
             RootView()
