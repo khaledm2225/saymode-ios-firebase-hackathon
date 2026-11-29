@@ -1,0 +1,63 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    function isLanguage(value) {
+      return value in ['english', 'spanish', 'french', 'german'];
+    }
+
+    // The onboarding answers. The app writes the whole document, so every field is checked on each write.
+    function validUser(data) {
+      return data.keys().hasOnly(['name', 'learningLanguage', 'ownLanguage', 'level', 'goals', 'updatedAt'])
+        && data.keys().hasAll(['learningLanguage', 'ownLanguage', 'level', 'goals', 'updatedAt'])
+        && (!('name' in data) || (data.name is string && data.name.size() >= 1 && data.name.size() <= 30))
+        && isLanguage(data.learningLanguage)
+        && isLanguage(data.ownLanguage)
+        && data.learningLanguage != data.ownLanguage
+        && data.level in ['beginner', 'intermediate', 'advanced']
+        && data.goals is list
+        && data.goals.size() >= 1
+        && data.goals.size() <= 4
+        && data.goals.hasOnly(['work', 'travel', 'interviews', 'everydayTalk'])
+        && data.updatedAt == request.time;
+    }
+
+    // One progress summary, written after a chat.
+    function validProgress(data) {
+      return data.keys().hasOnly(['uid', 'summary', 'source', 'addedAt'])
+        && data.keys().hasAll(['uid', 'summary', 'source', 'addedAt'])
+        && data.uid == request.auth.uid
+        && data.summary is string
+        && data.summary.size() >= 1
+        && data.summary.size() <= 600
+        && data.source in ['onDevice', 'cloud']
+        && data.addedAt == request.time;
+    }
+
+    // A user reads, writes and deletes only the document named after their own ID.
+    match /Users/{uid} {
+      allow get, delete: if isOwner(uid);
+      allow create, update: if isOwner(uid) && validUser(request.resource.data);
+    }
+
+    // A user reads and deletes only their own summaries. A summary never changes after it is written.
+    match /Progress/{progressId} {
+      allow read, delete: if isSignedIn() && resource.data.uid == request.auth.uid;
+      allow create: if isSignedIn() && validProgress(request.resource.data);
+    }
+
+    // Everything else is closed.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
