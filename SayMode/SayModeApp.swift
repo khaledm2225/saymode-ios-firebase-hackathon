@@ -11,28 +11,33 @@ import SwiftUI
 
 @main
 struct SayModeApp: App {
+    private let root: CompositionRoot
+
     init() {
         FirebaseSetup.start()
+        root = CompositionRoot()
     }
 
     var body: some Scene {
         WindowGroup {
-            RootView()
+            RootView(root: root)
         }
     }
 }
 
 /// Picks the first screen. Debug builds can open the DesignSystem gallery for UI tests.
 private struct RootView: View {
+    let root: CompositionRoot
+
     var body: some View {
         #if DEBUG
         if let options = DebugLaunchOptions.current() {
             DebugScreen(options: options)
         } else {
-            ContentView()
+            ContentView(root: root)
         }
         #else
-        ContentView()
+        ContentView(root: root)
         #endif
     }
 }

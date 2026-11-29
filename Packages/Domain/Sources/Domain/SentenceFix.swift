@@ -1,3 +1,5 @@
+import Foundation
+
 public struct FixRequest: Equatable, Sendable {
     public let sentence: String
     public let learningLanguage: Language
@@ -22,5 +24,10 @@ public struct SentenceFix: Equatable, Sendable {
         self.mistake = mistake
         self.reason = reason
         self.source = source
+    }
+
+    /// False when the model found nothing to fix, so the sentence was already right.
+    public var foundMistake: Bool {
+        !mistake.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
     }
 }

@@ -3,9 +3,16 @@ import SwiftUI
 /// A static card: surface fill with an edge outline and no shadow, because it is not tappable.
 public struct DSStaticCard<Content: View>: View {
     private let content: Content
+    private let fill: DSColor
+    private let line: DSColor
     @ScaledMetric(relativeTo: .body) private var padding = DSMetrics.Spacing.md
 
-    public init(@ViewBuilder content: () -> Content) {
+    /// - Parameters:
+    ///   - fill: The card's fill. The "Jody fixed it" card uses `sunTint`.
+    ///   - line: The card's outline. The "Jody fixed it" card uses `sun`.
+    public init(fill: DSColor = .surface, line: DSColor = .edge, @ViewBuilder content: () -> Content) {
+        self.fill = fill
+        self.line = line
         self.content = content()
     }
 
@@ -14,11 +21,11 @@ public struct DSStaticCard<Content: View>: View {
             .padding(padding)
             .frame(maxWidth: .infinity, alignment: .leading)
             .background {
-                RoundedRectangle(cornerRadius: DSMetrics.Radius.card).fill(.ds(.surface))
+                RoundedRectangle(cornerRadius: DSMetrics.Radius.card).fill(.ds(fill))
             }
             .overlay {
                 RoundedRectangle(cornerRadius: DSMetrics.Radius.card)
-                    .strokeBorder(.ds(.edge), lineWidth: DSMetrics.Stroke.interactive)
+                    .strokeBorder(.ds(line), lineWidth: DSMetrics.Stroke.interactive)
             }
     }
 }
