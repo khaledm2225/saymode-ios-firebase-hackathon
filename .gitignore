@@ -26,3 +26,6 @@ firebase-debug.log
 # Playgrounds
 timeline.xctimeline
 playground.xcworkspace
+
+# The Firebase project alias is local to each developer
+.firebaserc
