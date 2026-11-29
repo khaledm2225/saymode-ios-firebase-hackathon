@@ -40,6 +40,18 @@ final class HybridSentenceFixerTests: XCTestCase {
         XCTAssertEqual(fix.source, .cloud)
     }
 
+    func test_fix_retriesInCloud_whenTheOnDeviceReasonRepeatsItself() async throws {
+        onDeviceEngine.result = .success(FixDraft(
+            correctedSentence: "voy al gimnasio",
+            mistake: "a el",
+            reason: String(repeating: "Use al. ", count: 30)
+        ))
+
+        let fix = try await makeFixer().fix(request)
+
+        XCTAssertEqual(fix.source, .cloud)
+    }
+
     private func makeFixer(onDeviceLanguages: Set<Language> = Set(Language.allCases)) -> HybridSentenceFixer {
         HybridSentenceFixer(generator: .make(
             onDeviceEngine: onDeviceEngine, cloudEngine: cloudEngine, onDeviceLanguages: onDeviceLanguages
