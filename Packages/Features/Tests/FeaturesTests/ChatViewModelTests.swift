@@ -77,6 +77,30 @@ final class ChatViewModelTests: XCTestCase {
         XCTAssertEqual(viewModel.userMessageCount, 1)
     }
 
+    func test_cloudQuestionClosed_showsTheFailure_whenTheUserSwipedTheQuestionAway() async {
+        replier.reply = .failure(AnswerError.cloudPermissionNeeded)
+        let viewModel = await makeOpenViewModel(writing: "Hola")
+        await viewModel.send()
+
+        // A swipe only turns the sheet's binding off. No button was tapped.
+        viewModel.isAskingForCloudPermission = false
+        viewModel.cloudQuestionClosed()
+
+        XCTAssertTrue(viewModel.didFailToAnswer)
+    }
+
+    func test_cloudQuestionClosed_showsNoFailure_whenTheUserAllowedTheCloud() async {
+        replier.reply = .failure(AnswerError.cloudPermissionNeeded)
+        let viewModel = await makeOpenViewModel(writing: "Hola")
+        await viewModel.send()
+        replier.reply = .success(.sample)
+        await viewModel.allowCloud()
+
+        viewModel.cloudQuestionClosed()
+
+        XCTAssertFalse(viewModel.didFailToAnswer)
+    }
+
     func test_send_showsTheFailure_andTryAgainGetsTheReply() async {
         replier.reply = .failure(SampleError())
         let viewModel = await makeOpenViewModel(writing: "Hola")
