@@ -24,6 +24,116 @@
         }
       }
     },
+    "chat.close": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Close"
+          }
+        }
+      }
+    },
+    "chat.error": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jody couldn't answer."
+          }
+        }
+      }
+    },
+    "chat.error.tooLong %lld": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That message is too long. Keep it under %lld characters."
+          }
+        }
+      }
+    },
+    "chat.field %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Message Jody in %@"
+          }
+        }
+      }
+    },
+    "chat.fix.better": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Better"
+          }
+        }
+      }
+    },
+    "chat.name": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jody"
+          }
+        }
+      }
+    },
+    "chat.retry": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Try again"
+          }
+        }
+      }
+    },
+    "chat.send": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Send"
+          }
+        }
+      }
+    },
+    "chat.today %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Today %@"
+          }
+        }
+      }
+    },
+    "chat.tutor %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your %@ tutor"
+          }
+        }
+      }
+    },
     "cloud.allow": {
       "extractionState": "manual",
       "localizations": {
@@ -284,6 +394,61 @@
           "stringUnit": {
             "state": "translated",
             "value": "Meetings and emails"
+          }
+        }
+      }
+    },
+    "home.chat.body.afternoon %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jody is asking about your afternoon. Answer in %@."
+          }
+        }
+      }
+    },
+    "home.chat.body.evening %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jody is asking about your evening. Answer in %@."
+          }
+        }
+      }
+    },
+    "home.chat.body.morning %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jody is asking about your morning. Answer in %@."
+          }
+        }
+      }
+    },
+    "home.chat.body.reply %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jody is waiting for your answer in %@."
+          }
+        }
+      }
+    },
+    "home.chat.label": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TODAY'S CHAT"
           }
         }
       }

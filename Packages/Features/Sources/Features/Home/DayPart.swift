@@ -13,4 +13,13 @@ extension DayPart {
         case (.evening, nil): .features("home.greeting.evening")
         }
     }
+
+    /// The line under the question on Home's chat card.
+    func chatInvitation(in languageName: String) -> LocalizedStringResource {
+        switch self {
+        case .morning: .features("home.chat.body.morning \(languageName)")
+        case .afternoon: .features("home.chat.body.afternoon \(languageName)")
+        case .evening: .features("home.chat.body.evening \(languageName)")
+        }
+    }
 }
