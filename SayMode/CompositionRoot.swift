@@ -5,20 +5,35 @@ import FirebaseKit
 
 /// The one place that creates the real parts of the app and connects them.
 /// Screens get what they need from here and never build a dependency themselves.
+@MainActor
 struct CompositionRoot {
     private let consent: any CloudConsent = UserDefaultsCloudConsent()
+    private let planStore: any LearnerPlanStoring
     private let tutorAI: TutorAI
 
     init() {
+        #if DEBUG
+        planStore = LocalLearnerPlanStore.isRequested ? LocalLearnerPlanStore() : FirestoreLearnerPlanStore()
+        #else
+        planStore = FirestoreLearnerPlanStore()
+        #endif
         tutorAI = TutorAI(cloudModel: { try await CloudModel.gemini() }, consent: consent)
     }
 
-    func makeFixSentenceViewModel(learningLanguage: Language, ownLanguage: Language) -> FixSentenceViewModel {
+    func makeAppCoordinator() -> AppCoordinator {
+        AppCoordinator(planStore: planStore)
+    }
+
+    func makeOnboardingCoordinator(onFinished: @escaping (LearnerPlan) -> Void) -> OnboardingCoordinator {
+        OnboardingCoordinator(viewModel: OnboardingViewModel(planStore: planStore), onFinished: onFinished)
+    }
+
+    func makeFixSentenceViewModel(for plan: LearnerPlan) -> FixSentenceViewModel {
         FixSentenceViewModel(
             useCase: FixSentenceUseCase(fixer: tutorAI.sentenceFixer),
             consent: consent,
-            learningLanguage: learningLanguage,
-            ownLanguage: ownLanguage
+            learningLanguage: plan.learningLanguage,
+            ownLanguage: plan.ownLanguage
         )
     }
 }
