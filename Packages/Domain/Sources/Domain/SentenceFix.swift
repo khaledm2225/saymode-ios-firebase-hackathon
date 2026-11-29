@@ -1,24 +1,24 @@
 public struct FixRequest: Equatable, Sendable {
     public let sentence: String
-    public let learning: Language
-    public let explainingIn: Language
+    public let learningLanguage: Language
+    public let ownLanguage: Language
 
-    public init(sentence: String, learning: Language, explainingIn: Language) {
+    public init(sentence: String, learningLanguage: Language, ownLanguage: Language) {
         self.sentence = sentence
-        self.learning = learning
-        self.explainingIn = explainingIn
+        self.learningLanguage = learningLanguage
+        self.ownLanguage = ownLanguage
     }
 }
 
 public struct SentenceFix: Equatable, Sendable {
-    public let corrected: String
+    public let correctedSentence: String
     public let mistake: String
-    /// Written in the language the user asked to have things explained in.
+    /// Written in the user's own language.
     public let reason: String
     public let source: AnswerSource
 
-    public init(corrected: String, mistake: String, reason: String, source: AnswerSource) {
-        self.corrected = corrected
+    public init(correctedSentence: String, mistake: String, reason: String, source: AnswerSource) {
+        self.correctedSentence = correctedSentence
         self.mistake = mistake
         self.reason = reason
         self.source = source
