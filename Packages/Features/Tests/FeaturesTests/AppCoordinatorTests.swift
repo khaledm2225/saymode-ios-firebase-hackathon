@@ -41,3 +41,16 @@ final class AppCoordinatorTests: XCTestCase {
         XCTAssertEqual(coordinator.stage, .home(.sample))
     }
 }
+
+extension AppCoordinatorTests {
+    func test_dataDeleted_startsAgainAtOnboarding() async {
+        let store = LearnerPlanStoreSpy()
+        store.storedPlan = .sample
+        let coordinator = AppCoordinator(planStore: store)
+        await coordinator.start()
+
+        coordinator.dataDeleted()
+
+        XCTAssertEqual(coordinator.stage, .onboarding)
+    }
+}
