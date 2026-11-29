@@ -1,24 +1,16 @@
-//
-//  ContentView.swift
-//  SayMode
-//
-//  Created by KHALED on 26/11/2026.
-//
-
+import Domain
+import Features
 import SwiftUI
 
 struct ContentView: View {
-    var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
-        }
-        .padding()
-    }
-}
+    let root: CompositionRoot
 
-#Preview {
-    ContentView()
+    var body: some View {
+        NavigationStack {
+            FixSentenceView(
+                viewModel: root.makeFixSentenceViewModel(learningLanguage: .spanish, ownLanguage: .english),
+                onBack: {}
+            )
+        }
+    }
 }
