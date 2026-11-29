@@ -31,5 +31,14 @@ actor LocalLearnerPlanStore: LearnerPlanStoring {
     func savedPlan() -> LearnerPlan? {
         plan
     }
+
+    func deletePlan() {
+        plan = nil
+    }
+}
+
+/// The debug stand in for the user's hidden account. There is nothing to delete.
+struct LocalUserAccount: UserAccount {
+    func delete() {}
 }
 #endif

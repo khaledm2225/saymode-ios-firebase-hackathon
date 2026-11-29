@@ -19,6 +19,10 @@ final class CloudConsentSpy: CloudConsent, @unchecked Sendable {
     func allowCloud() {
         isCloudAllowed = true
     }
+
+    func forgetChoice() {
+        isCloudAllowed = false
+    }
 }
 
 struct SampleError: Error, Equatable {}
@@ -48,6 +52,11 @@ final class LearnerPlanStoreSpy: LearnerPlanStoring {
     func savedPlan() async throws -> LearnerPlan? {
         if let failure { throw failure }
         return storedPlan
+    }
+
+    func deletePlan() async throws {
+        if let failure { throw failure }
+        storedPlan = nil
     }
 }
 
@@ -155,5 +164,17 @@ extension ChatRecap {
             messages: (0..<count).map { ChatMessage(author: .user, text: "Mensaje \($0)") },
             fixes: [MistakeFix(wrote: "a el", better: "al", reason: "a + el joins into al.")]
         )
+    }
+}
+
+/// Stands in for the user's hidden account.
+@MainActor
+final class UserAccountSpy: UserAccount {
+    var failure: Error?
+    private(set) var isDeleted = false
+
+    func delete() async throws {
+        if let failure { throw failure }
+        isDeleted = true
     }
 }

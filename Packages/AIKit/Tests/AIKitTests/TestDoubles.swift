@@ -40,6 +40,7 @@ struct ConsentStub: CloudConsent {
     let isCloudAllowed: Bool
 
     func allowCloud() {}
+    func forgetChoice() {}
 }
 
 struct SampleError: Error, Equatable {}
