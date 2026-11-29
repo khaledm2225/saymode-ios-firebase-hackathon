@@ -4,19 +4,19 @@ import Domain
 @MainActor
 final class FixSentenceUseCaseTests: XCTestCase {
     private let fixer = SentenceFixerSpy()
-    private var sut: FixSentenceUseCase { FixSentenceUseCase(fixer: fixer) }
+    private var useCase: FixSentenceUseCase { FixSentenceUseCase(fixer: fixer) }
 
     func test_fix_returnsTheFixFromTheFixer() async throws {
         let fix = try await fix("voy a el gimnasio")
 
-        XCTAssertEqual(fix, .gym)
+        XCTAssertEqual(fix, .sample)
     }
 
     func test_fix_sendsTheSentenceAndBothLanguagesToTheFixer() async throws {
         _ = try await fix("voy a el gimnasio")
 
         XCTAssertEqual(fixer.requests, [
-            FixRequest(sentence: "voy a el gimnasio", learning: .spanish, explainingIn: .english)
+            FixRequest(sentence: "voy a el gimnasio", learningLanguage: .spanish, ownLanguage: .english)
         ])
     }
 
@@ -37,7 +37,7 @@ final class FixSentenceUseCaseTests: XCTestCase {
     }
 
     func test_fix_throwsSentenceTooLong_whenOverTheLimit() async throws {
-        let longest = String(repeating: "a", count: FixSentenceUseCase.maxLength)
+        let longest = String(repeating: "a", count: FixSentenceUseCase.maxSentenceLength)
 
         _ = try await fix(longest)
         await assertFix(longest + "a", throws: .sentenceTooLong)
@@ -55,7 +55,7 @@ final class FixSentenceUseCaseTests: XCTestCase {
     }
 
     private func fix(_ sentence: String) async throws -> SentenceFix {
-        try await sut.fix(sentence, learning: .spanish, explainingIn: .english)
+        try await useCase.fix(sentence, learningLanguage: .spanish, ownLanguage: .english)
     }
 
     private func assertFix(
