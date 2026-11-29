@@ -15,6 +15,10 @@
       "kind": "local",
       "path": "Packages/DesignSystem",
     },
+    {
+      "kind": "local",
+      "path": "Packages/Domain",
+    },
   ],
   "files": [
     { "kind": "folder", "path": "SayMode", "target-membership": [ "SayMode" ] },
@@ -42,6 +46,10 @@
       "package-product-members": [
         {
           "product-name": "DesignSystem",
+          "build-phase": { "build-phase": "frameworks" },
+        },
+        {
+          "product-name": "Domain",
           "build-phase": { "build-phase": "frameworks" },
         },
       ],
