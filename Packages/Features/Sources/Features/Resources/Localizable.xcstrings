@@ -398,6 +398,17 @@
         }
       }
     },
+    "home.word.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Its meaning, an example and how to say it."
+          }
+        }
+      }
+    },
     "language.english": {
       "extractionState": "manual",
       "localizations": {
@@ -834,6 +845,83 @@
           "stringUnit": {
             "state": "translated",
             "value": "Jody is writing"
+          }
+        }
+      }
+    },
+    "word.button": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Explain it"
+          }
+        }
+      }
+    },
+    "word.error.couldNotExplain": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jody couldn't explain it. Try again."
+          }
+        }
+      }
+    },
+    "word.error.tooLong %lld": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That word is too long. Keep it under %lld characters."
+          }
+        }
+      }
+    },
+    "word.field.label %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A %@ word"
+          }
+        }
+      }
+    },
+    "word.field.placeholder": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Write a word"
+          }
+        }
+      }
+    },
+    "word.jody %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Give me any %@ word."
+          }
+        }
+      }
+    },
+    "word.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Explain a word"
           }
         }
       }
