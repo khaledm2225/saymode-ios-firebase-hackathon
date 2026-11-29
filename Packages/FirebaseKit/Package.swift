@@ -20,7 +20,8 @@ let package = Package(
                 .product(name: "FirebaseAuth", package: "firebase-ios-sdk"),
                 .product(name: "FirebaseRemoteConfig", package: "firebase-ios-sdk")
             ]
-        )
+        ),
+        .testTarget(name: "FirebaseKitTests", dependencies: ["FirebaseKit"])
     ],
     swiftLanguageModes: [.v6]
 )
