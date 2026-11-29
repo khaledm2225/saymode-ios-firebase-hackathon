@@ -26,4 +26,8 @@ public struct TutorAI: Sendable {
     public var wordExplainer: any WordExplaining {
         HybridWordExplainer(generator: generator)
     }
+
+    public var chatReplier: any ChatReplying {
+        HybridChatReplier(generator: generator)
+    }
 }
