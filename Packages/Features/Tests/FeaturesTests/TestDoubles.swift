@@ -56,3 +56,25 @@ extension LearnerPlan {
         name: "Sarah", learningLanguage: .spanish, ownLanguage: .english, level: .beginner, goals: [.travel]
     )
 }
+
+/// Stands in for the AI. It records each request and returns the explanation it was given.
+@MainActor
+final class WordExplainerSpy: WordExplaining {
+    var result: Result<WordExplanation, Error> = .success(.sample)
+    private(set) var requests: [WordRequest] = []
+
+    func explain(_ request: WordRequest) async throws -> WordExplanation {
+        requests.append(request)
+        return try result.get()
+    }
+}
+
+extension WordExplanation {
+    static let sample = WordExplanation(
+        word: "madrugar",
+        pronunciation: "mah-droo-GAR",
+        meaning: "to get up very early",
+        example: "Mañana tengo que madrugar.",
+        source: .onDevice
+    )
+}
