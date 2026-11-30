@@ -22,6 +22,7 @@ People who learn a language need many small corrections every day, and they need
 - Chat with Jody: Jody starts the chat, replies like a friend, and fixes your mistakes in a "Jody fixed it" card.
 - The chat follows your level. For a beginner Jody writes in your own language and adds a short phrase to try. For an intermediate learner she writes in the language you learn, with the translation under it. For an advanced learner she writes in the language you learn only.
 - When you write in your own language, the fix card shows the sentence in the language you learn.
+- A speaker button under each of Jody's messages reads the whole message aloud, each part with a voice of its own language, so you hear how to say it.
 - Progress on Home: when you close a chat with at least 3 messages from you, the AI writes a short summary in your own language. Home shows the latest one with its date and badge.
 - Delete my data: one row in Settings deletes everything saved about you.
 
@@ -74,18 +75,18 @@ Clean Architecture in local Swift packages. Dependencies point inward only, and 
 ```
                      App  (composition root)
                       │
-   ┌──────────────────┼───────────────┬──────────────┐
-AppFlow             AIKit          FirebaseKit    DesignSystem
-(coordinator,    (hybrid router)  (Firebase SDK)  (tokens, components)
- tab bar)             │               │
-   │                  │               │
-6 feature packages    │               │
-(one per feature)     │               │
-   │                  │               │
-SharedUI              │               │
-(shared views)        │               │
-   │                  │               │
-   └──────────────────┴───────┬───────┘
+   ┌──────────────────┼───────────────┬───────────────┬──────────────┐
+AppFlow             AIKit          FirebaseKit     SpeechKit      DesignSystem
+(coordinator,    (hybrid router)  (Firebase SDK)  (Jody's voice)  (tokens, components)
+ tab bar)             │               │               │
+   │                  │               │               │
+6 feature packages    │               │               │
+(one per feature)     │               │               │
+   │                  │               │               │
+SharedUI              │               │               │
+(shared views)        │               │               │
+   │                  │               │               │
+   └──────────────────┴───────┬───────┴───────────────┘
                               ▼
                            Domain
              (models, use cases, protocols)
@@ -94,6 +95,7 @@ SharedUI              │               │
 - Domain: the rules of the app. It imports no framework beyond Foundation.
 - AIKit: the hybrid router and the prompts. It imports Apple's Foundation Models framework and no Firebase.
 - FirebaseKit: the only package that imports Firebase. Firestore and the user's hidden account sit behind Domain protocols (`LearnerPlanStoring`, `ProgressStoring`, `UserAccount`). Gemini comes out of Firebase AI Logic as Apple's `LanguageModel`, and the app hands it to AIKit. FirebaseKit also starts App Check, reads the model name from Remote Config and signs the user in silently.
+- SpeechKit: Jody's voice. The only package that imports Apple's speech synthesizer (`AVSpeechSynthesizer`). It sits behind the Domain protocol `MessageSpeaking`, and the chat reads Jody's messages aloud through it.
 - AppFlow: the app coordinator, the launch screens and the tab bar. It puts Home, the chat and Settings together. No feature imports another feature, so only AppFlow and the app know more than one.
 - OnboardingFeature, FixSentenceFeature, ExplainWordFeature, ChatFeature, HomeFeature and SettingsFeature: one package per feature, with its SwiftUI screens and view models. Onboarding and Home also hold a coordinator, and the Home coordinator opens the chat, Fix my sentence and Explain a word. Each imports Domain, DesignSystem and SharedUI only, never another feature.
 - SharedUI: the views and texts that more than one feature uses. It imports Domain and DesignSystem only.
@@ -119,13 +121,13 @@ firebase deploy --only firestore:rules --project YOUR_PROJECT_ID
 6. Open `SayMode.xcodeproj` and run the `SayMode` scheme. To run on an iPhone, pick your own team and bundle ID in Signing & Capabilities first.
 7. On the first run, copy the App Check debug token from the Xcode console and register it in the Firebase console.
 
-The 12 packages hold 259 unit tests. They use fakes in place of the models and Firebase. Run the tests of one package:
+The 13 packages hold 286 unit tests. They use fakes in place of the models, Firebase and the voice. Run the tests of one package:
 
 ```bash
 cd Packages/Domain && xcodebuild test -scheme Domain -destination 'platform=iOS Simulator,name=iPhone Air'
 ```
 
-The other packages are `AIKit`, `FirebaseKit`, `DesignSystem`, `SharedUI`, `AppFlow` and the 6 feature packages: `OnboardingFeature`, `FixSentenceFeature`, `ExplainWordFeature`, `ChatFeature`, `HomeFeature` and `SettingsFeature`.
+The other packages are `AIKit`, `FirebaseKit`, `SpeechKit`, `DesignSystem`, `SharedUI`, `AppFlow` and the 6 feature packages: `OnboardingFeature`, `FixSentenceFeature`, `ExplainWordFeature`, `ChatFeature`, `HomeFeature` and `SettingsFeature`.
 
 The app also has 8 UI tests in `SayModeUITests`. They run Apple's accessibility audit on the design system components and check that every control is on screen, tappable and at least 44 pt, at the default and the largest text size. They need the `GoogleService-Info.plist` from step 2.
 
@@ -140,6 +142,7 @@ For UI work you can skip the console setup. Launch a debug build with the enviro
 - Privacy policy: https://saymode.pages.dev/privacy
 - No ads, no tracking and no analytics SDK.
 - The chat messages stay in memory and are never saved. The progress summary is saved, and it sums up that chat.
+- The voice that reads Jody's messages aloud is the iPhone's own. It runs on the iPhone and records nothing.
 
 ## Credits
 

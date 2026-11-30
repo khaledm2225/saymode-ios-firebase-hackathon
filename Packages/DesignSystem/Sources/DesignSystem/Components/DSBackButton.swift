@@ -17,7 +17,7 @@ public struct DSBackButton: View {
     }
 }
 
-/// A round button with one kit icon: the chat's Close and Send buttons.
+/// A round button with one kit icon: the chat's Close, Send and speaker buttons.
 /// A prominent one is filled with bubblegum, like a main action.
 public struct DSRoundIconButton: View {
     private let icon: DSIcon

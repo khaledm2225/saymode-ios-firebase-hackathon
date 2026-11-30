@@ -47,6 +47,9 @@
     }, {
       "kind": "local",
       "path": "Packages/SharedUI",
+    }, {
+      "kind": "local",
+      "path": "Packages/SpeechKit",
     },
   ],
   "files": [
@@ -105,6 +108,9 @@
           "build-phase": { "build-phase": "frameworks" },
         }, {
           "product-name": "SettingsFeature",
+          "build-phase": { "build-phase": "frameworks" },
+        }, {
+          "product-name": "SpeechKit",
           "build-phase": { "build-phase": "frameworks" },
         },
       ],

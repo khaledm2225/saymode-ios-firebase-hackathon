@@ -5,7 +5,7 @@ import SwiftUI
 /// The app never uses SF Symbols.
 public enum DSIcon: String, CaseIterable, Sendable {
     case arrow, back, check, cloud, everyday, fix, interview
-    case lock, phone, talk, travel, word, work, x
+    case lock, phone, speaker, talk, travel, word, work, x
 
     /// The icons are drawn on a square canvas of this size.
     public static let canvasSize: CGFloat = 24
@@ -50,6 +50,7 @@ public enum DSIcon: String, CaseIterable, Sendable {
         case .interview: [.circle(9, 9, 3.5), .path("M3 20c1-3.5 3.5-5 6-5s5 1.5 6 5"), .path("M15 3h6v4.5h-3.5L15 10z")]
         case .lock: [.roundedRect(5, 11, 14, 10, 2.5), .path("M8 11V8a4 4 0 0 1 8 0v3")]
         case .phone: [.roundedRect(6, 2, 12, 20, 3), .path("M11 18h2")]
+        case .speaker: [.path("M4 9v6h4l5 4V5L8 9H4z"), .path("M16.5 8.5a5 5 0 0 1 0 7")]
         case .talk: [.path("M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-7l-5 4v-4H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z")]
         case .travel: [.path("M21 3 3 10.5l7 2.5 2.5 7z"), .path("M10 13 21 3")]
         case .word: [.circle(10.5, 10.5, 6.5), .path("M15.5 15.5 20 20M8 12.5l2.5-5 2.5 5M8.8 11h3.4")]

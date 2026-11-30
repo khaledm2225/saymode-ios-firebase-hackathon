@@ -1,6 +1,7 @@
 import Domain
 import Foundation
 import Observation
+import SharedUI
 
 /// One row of the chat page: a message, or the card for a mistake Jody fixed.
 public enum ChatEntry: Equatable, Identifiable, Sendable {
@@ -38,15 +39,22 @@ public final class ChatViewModel {
     /// True while the page asks whether the text may go to the cloud model.
     public var isAskingForCloudPermission = false
     private var isCloudQuestionUnanswered = false
+    /// The message Jody's voice is reading. Nil while she is silent.
+    public private(set) var speakingMessageID: ChatMessage.ID?
+    /// How many readings have started. A reading that was stopped uses it to see that a newer one took its place.
+    private var readingCount = 0
 
     public let plan: LearnerPlan
     private let useCase: ChatWithJodyUseCase
     private let consent: any CloudConsent
+    private let speaker: any MessageSpeaking
     private let now: () -> Date
 
-    public init(useCase: ChatWithJodyUseCase, consent: any CloudConsent, plan: LearnerPlan, now: @escaping () -> Date = Date.init) {
+    public init(useCase: ChatWithJodyUseCase, consent: any CloudConsent, speaker: any MessageSpeaking, plan: LearnerPlan,
+                now: @escaping () -> Date = Date.init) {
         self.useCase = useCase
         self.consent = consent
+        self.speaker = speaker
         self.plan = plan
         self.now = now
     }
@@ -62,6 +70,11 @@ public final class ChatViewModel {
 
     public var latestJodyMessage: ChatMessage? {
         messages.last { $0.author != .user }
+    }
+
+    /// The name of the language being learned, as the chat's texts show it.
+    public var learningLanguageName: String {
+        String(localized: plan.learningLanguage.name)
     }
 
     public var canSend: Bool {
@@ -111,6 +124,43 @@ public final class ChatViewModel {
     public func cloudQuestionClosed() {
         guard isCloudQuestionUnanswered else { return }
         declineCloud()
+    }
+
+    /// False when the iPhone has no voice for one of the message's languages. That message gets no speaker button.
+    public func canReadAloud(_ message: ChatMessage) -> Bool {
+        spokenPassages(of: message).allSatisfy { speaker.canSpeak($0.language) }
+    }
+
+    /// Reads one of Jody's messages aloud, or stops when it is the one being read.
+    /// A reading of another message stops first. Returns when the reading it started is over.
+    public func toggleReading(of message: ChatMessage) async {
+        let isReadingThisMessage = speakingMessageID == message.id
+        stopReading()
+        guard !isReadingThisMessage, canReadAloud(message) else { return }
+
+        readingCount += 1
+        let thisReading = readingCount
+        speakingMessageID = message.id
+        await speaker.speak(spokenPassages(of: message))
+        // A reading that was stopped comes back here late. By then a newer one may be on, and its button must stay.
+        if thisReading == readingCount {
+            speakingMessageID = nil
+        }
+    }
+
+    /// The chat page went away, and Jody's voice goes with it.
+    public func chatClosed() {
+        stopReading()
+    }
+
+    private func stopReading() {
+        speaker.stop()
+        speakingMessageID = nil
+    }
+
+    private func spokenPassages(of message: ChatMessage) -> [SpokenPassage] {
+        let phraseLabel = SpokenPassage(text: String(localized: .phraseLabel(languageName: learningLanguageName)), language: .ofAppTexts)
+        return message.spokenPassages(for: plan, phraseLabel: phraseLabel)
     }
 
     /// Gets Jody's next message: her opening when the chat is empty, her reply otherwise.
