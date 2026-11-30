@@ -9,6 +9,7 @@ import FirebaseKit
 import HomeFeature
 import OnboardingFeature
 import SettingsFeature
+import SpeechKit
 
 /// The one place that creates the real parts of the app and connects them.
 /// Screens get what they need from here and never build a dependency themselves.
@@ -21,6 +22,7 @@ struct CompositionRoot {
     private let progressStore: any ProgressStoring
     private let account: any UserAccount
     private let tutorAI: TutorAI
+    private let speaker: any MessageSpeaking = SystemVoiceSpeaker()
 
     init() {
         #if DEBUG
@@ -63,7 +65,7 @@ struct CompositionRoot {
     }
 
     func makeChatViewModel(for plan: LearnerPlan) -> ChatViewModel {
-        ChatViewModel(useCase: ChatWithJodyUseCase(replier: tutorAI.chatReplier), consent: consent, plan: plan)
+        ChatViewModel(useCase: ChatWithJodyUseCase(replier: tutorAI.chatReplier), consent: consent, speaker: speaker, plan: plan)
     }
 
     func makeProgressViewModel(for plan: LearnerPlan) -> ProgressViewModel {
