@@ -2,7 +2,7 @@
 
 saymode is a hybrid AI language tutor for iPhone. Jody, the tutor, fixes your sentences, explains new words and chats with you about your day.
 
-Quick answers run on the iPhone with Apple's on-device model. When that model can't answer, Gemini answers in the cloud through Firebase AI Logic. Jody's messages, fixes on the Fix my sentence screen, word explanations and progress summaries each show a small badge that says who wrote them: On device or Cloud.
+Quick answers run on the iPhone with Apple's on-device model. When that model can't answer, Gemini answers in the cloud through Firebase AI Logic. Every answer shows a small badge that says who wrote it: On device or Cloud.
 
 Built for the Firebase #BuildHybridAI 2026 hackathon, iOS track.
 
@@ -119,7 +119,7 @@ firebase deploy --only firestore:rules --project YOUR_PROJECT_ID
 6. Open `SayMode.xcodeproj` and run the `SayMode` scheme. To run on an iPhone, pick your own team and bundle ID in Signing & Capabilities first.
 7. On the first run, copy the App Check debug token from the Xcode console and register it in the Firebase console.
 
-The 12 packages hold 258 unit tests. They use fakes in place of the models and Firebase. Run the tests of one package:
+The 12 packages hold 259 unit tests. They use fakes in place of the models and Firebase. Run the tests of one package:
 
 ```bash
 cd Packages/Domain && xcodebuild test -scheme Domain -destination 'platform=iOS Simulator,name=iPhone Air'
