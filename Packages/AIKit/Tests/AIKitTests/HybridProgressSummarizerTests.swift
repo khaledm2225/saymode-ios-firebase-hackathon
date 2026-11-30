@@ -10,7 +10,7 @@ final class HybridProgressSummarizerTests: XCTestCase {
             ChatMessage(author: .jody(.onDevice), text: "¿Qué tal tu mañana?"),
             ChatMessage(author: .user, text: "Hoy voy a el gimnasio.")
         ],
-        fixes: [MistakeFix(wrote: "a el", better: "al", reason: "a + el joins into al.")]
+        fixes: [MistakeFix(wrote: "a el", better: "al", reason: "a + el joins into al.", source: .onDevice)]
     )
 
     func test_summary_isTheModelsTextWithItsSource() async throws {

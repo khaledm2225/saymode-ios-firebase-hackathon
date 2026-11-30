@@ -53,8 +53,9 @@ struct HybridChatReplier: ChatReplying {
             languages: [plan.learningLanguage, plan.ownLanguage],
             isUsable: { !$0.correctedSentence.isBlank && !$0.isRunaway }
         )
-        guard let draft = answer?.content, !draft.mistake.isBlank, draft.correctedSentence != lastMessage.text else { return nil }
-        return MistakeFix(wrote: draft.mistake, better: draft.correctedSentence, reason: draft.reason)
+        guard let answer, !answer.content.mistake.isBlank, answer.content.correctedSentence != lastMessage.text else { return nil }
+        let draft = answer.content
+        return MistakeFix(wrote: draft.mistake, better: draft.correctedSentence, reason: draft.reason, source: answer.source)
     }
 }
 

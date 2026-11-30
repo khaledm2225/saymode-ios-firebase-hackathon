@@ -31,11 +31,14 @@ public struct MistakeFix: Equatable, Sendable {
     public let better: String
     /// Written in the user's own language.
     public let reason: String
+    /// The model that wrote the fix, for the "who answered" badge.
+    public let source: AnswerSource
 
-    public init(wrote: String, better: String, reason: String) {
+    public init(wrote: String, better: String, reason: String, source: AnswerSource) {
         self.wrote = wrote
         self.better = better
         self.reason = reason
+        self.source = source
     }
 }
 

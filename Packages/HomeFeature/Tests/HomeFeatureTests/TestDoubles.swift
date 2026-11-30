@@ -46,7 +46,7 @@ extension ChatRecap {
     static func sample(userMessages count: Int) -> ChatRecap {
         ChatRecap(
             messages: (0..<count).map { ChatMessage(author: .user, text: "Mensaje \($0)") },
-            fixes: [MistakeFix(wrote: "a el", better: "al", reason: "a + el joins into al.")]
+            fixes: [MistakeFix(wrote: "a el", better: "al", reason: "a + el joins into al.", source: .onDevice)]
         )
     }
 }

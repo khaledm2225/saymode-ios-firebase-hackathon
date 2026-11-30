@@ -284,6 +284,7 @@ private struct ChatFixCard: View {
                         .dsFont(.callout)
                         .foregroundStyle(.ds(.text))
                 }
+                SourceBadge(source: fix.source)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
         }
