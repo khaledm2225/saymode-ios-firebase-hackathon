@@ -6,17 +6,12 @@
 //
 
 import DesignSystem
-import FirebaseKit
 import SwiftUI
 
 @main
 struct SayModeApp: App {
-    private let root: CompositionRoot
-
-    init() {
-        FirebaseSetup.start()
-        root = CompositionRoot()
-    }
+    @UIApplicationDelegateAdaptor private var appDelegate: AppDelegate
+    private let root = CompositionRoot()
 
     var body: some Scene {
         WindowGroup {
