@@ -1,5 +1,9 @@
+import AppFlow
 import Domain
-import Features
+import ExplainWordFeature
+import FixSentenceFeature
+import HomeFeature
+import OnboardingFeature
 import SwiftUI
 
 /// Shows the stage the app coordinator picked: loading, onboarding or Home.

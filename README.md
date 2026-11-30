@@ -68,22 +68,31 @@ There is no sign up. Firebase Authentication signs each user in anonymously at f
 Clean Architecture in local Swift packages. Dependencies point inward only, and the package manifests enforce it.
 
 ```
-                App  (composition root)
-                 │
-   ┌─────────────┼───────────────┬──────────────┐
-Features      AIKit          FirebaseKit    DesignSystem
-(screens)   (hybrid router)  (Firebase SDK)  (tokens, components)
-   │             │               │
-   └─────────────┴───────┬───────┘
-                         ▼
-                      Domain
-        (models, use cases, protocols)
+                     App  (composition root)
+                      │
+   ┌──────────────────┼───────────────┬──────────────┐
+AppFlow             AIKit          FirebaseKit    DesignSystem
+(coordinator,    (hybrid router)  (Firebase SDK)  (tokens, components)
+ tab bar)             │               │
+   │                  │               │
+6 feature packages    │               │
+(one per feature)     │               │
+   │                  │               │
+SharedUI              │               │
+(shared views)        │               │
+   │                  │               │
+   └──────────────────┴───────┬───────┘
+                              ▼
+                           Domain
+             (models, use cases, protocols)
 ```
 
 - Domain: the rules of the app. It imports no framework beyond Foundation.
 - AIKit: the hybrid router and the prompts. It imports Apple's Foundation Models framework and no Firebase.
 - FirebaseKit: Firebase AI Logic, App Check, Remote Config, Authentication and Firestore, each behind a Domain protocol.
-- Features: SwiftUI screens, view models and coordinators. It imports Domain and DesignSystem only.
+- AppFlow: the app coordinator, the launch screens and the tab bar. It puts Home, the chat and Settings together. No feature imports another feature, so only AppFlow and the app know more than one.
+- OnboardingFeature, FixSentenceFeature, ExplainWordFeature, ChatFeature, HomeFeature and SettingsFeature: one package per feature, with its SwiftUI screens, view models and coordinator. Each imports Domain, DesignSystem and SharedUI only, never another feature.
+- SharedUI: the views and texts that more than one feature uses. It imports Domain and DesignSystem only.
 - DesignSystem: the "Jody and Pip" design system. Colors, fonts, icons drawn in code and components.
 - MVVM with coordinators. View models never navigate. Dependencies come in through initializers. No singletons.
 - Swift 6 language mode with strict concurrency, async/await only.
@@ -112,7 +121,7 @@ Run the tests of one package:
 cd Packages/Domain && xcodebuild test -scheme Domain -destination 'platform=iOS Simulator,name=iPhone Air'
 ```
 
-The other packages are `AIKit`, `FirebaseKit`, `Features` and `DesignSystem`.
+The other packages are `AIKit`, `FirebaseKit`, `DesignSystem`, `SharedUI`, `AppFlow` and the 6 feature packages: `OnboardingFeature`, `FixSentenceFeature`, `ExplainWordFeature`, `ChatFeature`, `HomeFeature` and `SettingsFeature`.
 
 To open the app without a Firebase project, for UI work, launch a debug build with the environment variable `SAYMODE_LOCAL_DATA=empty` (starts at onboarding) or `SAYMODE_LOCAL_DATA=home` (starts on Home). Saved data then stays in memory.
 
