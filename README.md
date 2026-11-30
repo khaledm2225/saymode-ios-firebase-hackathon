@@ -6,6 +6,21 @@ Quick answers run on the iPhone with Apple's on-device model. When that model ca
 
 Built for the Firebase #BuildHybridAI 2026 hackathon, iOS track.
 
+<p>
+  <img src="docs/screenshots/home.png" width="160" alt="Home with today's chat, Fix my sentence and Explain a word">
+  <img src="docs/screenshots/chat.png" width="160" alt="The chat with a Jody fixed it card and the On device badge">
+  <img src="docs/screenshots/fix-my-sentence.png" width="160" alt="Fix my sentence with the fix, the reason and the On device badge">
+  <img src="docs/screenshots/explain-a-word.png" width="160" alt="Explain a word with the meaning, the pronunciation and an example">
+  <img src="docs/screenshots/cloud-permission.png" width="160" alt="The app asks before it sends text to the cloud model">
+</p>
+
+## Try it
+
+- TestFlight public link: https://testflight.apple.com/join/Ps1C1us8
+- Demo video (2 minutes): https://youtu.be/kRrU5hSfsls
+- Needs an iPhone on iOS 27. There is no account and no sign up.
+- On an iPhone with Apple Intelligence, quick answers come from the on-device model and show the On device badge. On other iPhones the app asks once, then Gemini answers in the cloud and the badge says Cloud. The video shows the on-device path, recorded in the iOS 27.2 Simulator on a Mac with Apple Intelligence.
+
 ## Why it matters
 
 People who learn a language need many small corrections every day, and they need them fast and in private.
@@ -111,7 +126,7 @@ You need Xcode 27.2 and an iOS 27 simulator or device. The on-device model needs
 1. Create a Firebase project and add an iOS app with the bundle ID `com.saymode.app`, or change the bundle ID to your own.
 2. Download `GoogleService-Info.plist` and put it in `SayMode/`. It is ignored by git.
 3. In the Firebase console turn on Firebase AI Logic with the Gemini Developer API, anonymous sign in, Cloud Firestore and App Check.
-4. In Remote Config add the key `cloud_model_name` with a Gemini model name and publish it.
+4. In Remote Config add the key `cloud_model_name` with a Gemini model name, for example `gemini-4-neon`, and publish it. That model needs the Blaze plan.
 5. Deploy the Firestore rules from the repo root with the Firebase CLI:
 
 ```bash
@@ -144,9 +159,13 @@ For UI work you can skip the console setup. Launch a debug build with the enviro
 - The chat messages stay in memory and are never saved. The progress summary is saved, and it sums up that chat.
 - The voice that reads Jody's messages aloud is the iPhone's own. It runs on the iPhone and records nothing.
 
+## Built for this hackathon
+
+saymode is a new project made for this hackathon. There is no code from before the submission period: the repo starts on 26 November 2026, and all code and assets were made after the period opened on 11 November 2026.
+
 ## Credits
 
-- The character art and the logo were made with ChatGPT image generation and edited by the author.
+- The character art, the logo and the app icon were made with ChatGPT image generation and edited by the author.
 - Fonts: Bricolage Grotesque and Plus Jakarta Sans, both under the SIL Open Font License. The license files are in `Packages/DesignSystem/Sources/DesignSystem/Resources`.
 - Firebase Apple SDK, under the Apache License 2.0.
 
