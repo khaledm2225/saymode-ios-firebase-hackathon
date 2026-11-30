@@ -25,7 +25,7 @@ public struct ChatView: View {
                             .frame(maxWidth: .infinity)
                     }
                     ForEach(viewModel.entries) { entry in
-                        ChatRow(entry: entry)
+                        ChatRow(entry: entry, languageName: languageName)
                     }
                     if viewModel.isJodyTyping {
                         TypingDots()
@@ -173,18 +173,24 @@ private struct JodyHeader: View {
 
 private struct ChatRow: View {
     let entry: ChatEntry
+    /// The name of the language being learned.
+    let languageName: String
 
     var body: some View {
         switch entry {
         case .message(let message):
             switch message.author {
             case .user:
-                Bubble(text: message.text, fill: .popBlue)
-                    .padding(.leading, DSMetrics.Spacing.xl)
-                    .frame(maxWidth: .infinity, alignment: .trailing)
+                Bubble(fill: .popBlue) {
+                    BubbleText(message.text)
+                }
+                .padding(.leading, DSMetrics.Spacing.xl)
+                .frame(maxWidth: .infinity, alignment: .trailing)
             case .jody(let source):
                 VStack(alignment: .leading, spacing: DSMetrics.Spacing.xxs) {
-                    Bubble(text: message.text, fill: .bubble)
+                    Bubble(fill: .bubble) {
+                        JodyBubbleText(message: message, languageName: languageName)
+                    }
                     SourceBadge(source: source)
                 }
                 .padding(.trailing, DSMetrics.Spacing.xl)
@@ -197,15 +203,14 @@ private struct ChatRow: View {
 }
 
 /// A message bubble: an accent or white fill with ink text and an ink outline.
-private struct Bubble: View {
-    let text: String
+private struct Bubble<Content: View>: View {
     let fill: DSColor
+    @ViewBuilder let content: Content
     @ScaledMetric(relativeTo: .body) private var horizontalPadding = DSMetrics.Spacing.md
     @ScaledMetric(relativeTo: .body) private var verticalPadding = DSMetrics.Spacing.sm
 
     var body: some View {
-        Text(verbatim: text)
-            .dsFont(.bodyStrong)
+        content
             .foregroundStyle(.ds(.ink))
             .padding(.horizontal, horizontalPadding)
             .padding(.vertical, verticalPadding)
@@ -214,6 +219,45 @@ private struct Bubble: View {
                 RoundedRectangle(cornerRadius: DSMetrics.Radius.option)
                     .strokeBorder(.ds(.ink), lineWidth: DSMetrics.Stroke.interactive)
             }
+    }
+}
+
+/// What someone wrote, as a bubble shows it.
+private struct BubbleText: View {
+    let text: String
+
+    init(_ text: String) {
+        self.text = text
+    }
+
+    var body: some View {
+        Text(verbatim: text)
+            .dsFont(.bodyStrong)
+    }
+}
+
+/// Jody's message and the help that comes with it at the learner's level:
+/// a phrase to answer with for a beginner, the translation for an intermediate learner.
+private struct JodyBubbleText: View {
+    let message: ChatMessage
+    let languageName: String
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: DSMetrics.Spacing.xs) {
+            BubbleText(message.text)
+            if let phrase = message.phraseToTry {
+                VStack(alignment: .leading, spacing: DSMetrics.Spacing.xxs) {
+                    Text(.features("chat.phrase.label \(languageName)"))
+                        .dsFont(.caption)
+                    BubbleText(phrase)
+                }
+                .accessibilityElement(children: .combine)
+            }
+            if let translation = message.translation {
+                Text(verbatim: translation)
+                    .dsFont(.callout)
+            }
+        }
     }
 }
 

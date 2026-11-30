@@ -90,6 +90,7 @@
   "chat.today %@": "Today %@",
   "chat.field %@": "Message Jody in %@",
   "chat.fix.better": "Better",
+  "chat.phrase.label %@": "Say it in %@",
   "chat.error": "Jody couldn't answer.",
   "chat.retry": "Try again",
   "chat.error.tooLong %lld": "That message is too long. Keep it under %lld characters.",
