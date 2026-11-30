@@ -5,4 +5,9 @@ extension String {
     var isBlank: Bool {
         trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
     }
+
+    /// Nil when the text is blank, so an optional field a model left empty is never shown.
+    var nilIfBlank: String? {
+        isBlank ? nil : self
+    }
 }

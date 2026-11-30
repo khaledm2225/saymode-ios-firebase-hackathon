@@ -90,6 +90,17 @@
         }
       }
     },
+    "chat.phrase.label %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Say it in %@"
+          }
+        }
+      }
+    },
     "chat.retry": {
       "extractionState": "manual",
       "localizations": {

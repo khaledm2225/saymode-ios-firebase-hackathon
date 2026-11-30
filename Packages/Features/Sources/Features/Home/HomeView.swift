@@ -65,7 +65,7 @@ struct HomeView: View {
                      subtitle: .features("home.chat.body.reply \(languageName)"),
                      source: source, action: onOpenChat)
         } else {
-            ChatCard(question: ChatOpener.question(in: plan.learningLanguage, at: dayPart), questionLineLimit: nil,
+            ChatCard(question: ChatOpener.question(for: plan, at: dayPart), questionLineLimit: nil,
                      subtitle: dayPart.chatInvitation(in: languageName), source: nil, action: onOpenChat)
         }
     }

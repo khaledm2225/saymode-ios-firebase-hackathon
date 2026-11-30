@@ -1,8 +1,13 @@
 import Domain
 
 /// The question on Home's chat card before the chat starts.
-/// It is written in the language being learned, so it is content and not a translated interface text.
+/// It is written in one of the learner's two languages, so it is content and not a translated interface text.
 enum ChatOpener {
+    /// A beginner does not understand the language being learned yet, so they get the question in their own language.
+    static func question(for plan: LearnerPlan, at dayPart: DayPart) -> String {
+        question(in: plan.level == .beginner ? plan.ownLanguage : plan.learningLanguage, at: dayPart)
+    }
+
     static func question(in language: Language, at dayPart: DayPart) -> String {
         switch (language, dayPart) {
         case (.english, .morning): "How is your morning going?"

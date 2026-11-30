@@ -11,11 +11,17 @@ public struct ChatMessage: Equatable, Sendable, Identifiable {
     public let id: UUID
     public let author: Author
     public let text: String
+    /// Jody's message in the user's own language. Only an intermediate learner gets it.
+    public let translation: String?
+    /// A short phrase in the language being learned that the user can answer with. Only a beginner gets it.
+    public let phraseToTry: String?
 
-    public init(id: UUID = UUID(), author: Author, text: String) {
+    public init(id: UUID = UUID(), author: Author, text: String, translation: String? = nil, phraseToTry: String? = nil) {
         self.id = id
         self.author = author
         self.text = text
+        self.translation = translation
+        self.phraseToTry = phraseToTry
     }
 }
 
