@@ -5,13 +5,13 @@ import XCTest
 final class IconTests: XCTestCase {
     /// The kit icons the app draws, by their file names in the kit's assets/icons folder.
     private let kitIconNames: Set<String> = [
-        "arrow", "back", "check", "cloud", "everyday", "fix", "goal", "home", "interview",
-        "lock", "phone", "progress", "talk", "travel", "word", "work", "x"
+        "arrow", "back", "check", "cloud", "everyday", "fix", "interview",
+        "lock", "phone", "talk", "travel", "word", "work", "x"
     ]
 
-    func test_iconSet_hasExactlyTheSeventeenKitIconsTheAppDraws() {
-        XCTAssertEqual(DSIcon.allCases.count, 17)
-        XCTAssertEqual(Set(DSIcon.allCases.map(\.kitName)), kitIconNames)
+    func test_iconSet_hasExactlyTheFourteenKitIconsTheAppDraws() {
+        XCTAssertEqual(DSIcon.allCases.count, 14)
+        XCTAssertEqual(Set(DSIcon.allCases.map(\.rawValue)), kitIconNames)
     }
 
     func test_everyIcon_buildsANonEmptyPath() throws {

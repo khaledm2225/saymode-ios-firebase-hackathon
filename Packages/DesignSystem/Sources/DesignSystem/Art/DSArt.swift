@@ -3,7 +3,6 @@ import SwiftUI
 /// Jody and Pip art from the kit. Every image has a white sticker border, so it reads clearly on the dark ground.
 public enum DSCharacterPose: String, CaseIterable, Sendable {
     case hey
-    case nailedIt
     case oops
     case thinking
     case welcomeHero
@@ -12,7 +11,6 @@ public enum DSCharacterPose: String, CaseIterable, Sendable {
     var assetName: String {
         switch self {
         case .hey: "character-hey"
-        case .nailedIt: "character-nailed-it"
         case .oops: "character-oops"
         case .thinking: "character-thinking"
         case .welcomeHero: "character-welcome-hero"
@@ -24,7 +22,6 @@ public enum DSCharacterPose: String, CaseIterable, Sendable {
     public var accessibilityLabel: LocalizedStringResource {
         switch self {
         case .hey: LocalizedStringResource("Jody and Pip waving", bundle: .atURL(Bundle.module.bundleURL))
-        case .nailedIt: LocalizedStringResource("Jody cheering and Pip jumping", bundle: .atURL(Bundle.module.bundleURL))
         case .oops: LocalizedStringResource("Jody laughing and Pip covering its mouth", bundle: .atURL(Bundle.module.bundleURL))
         case .thinking: LocalizedStringResource("Jody thinking and Pip with a question mark", bundle: .atURL(Bundle.module.bundleURL))
         case .welcomeHero: LocalizedStringResource("Jody waving and Pip jumping, with greetings in four languages", bundle: .atURL(Bundle.module.bundleURL))

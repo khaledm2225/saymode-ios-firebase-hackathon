@@ -94,7 +94,7 @@ final class ChatViewModelTests: XCTestCase {
 
         XCTAssertTrue(consent.isCloudAllowed)
         XCTAssertEqual(viewModel.entries.last, .message(JodyReply.sample.message))
-        XCTAssertEqual(viewModel.userMessageCount, 1)
+        XCTAssertEqual(viewModel.recap.userMessageCount, 1)
     }
 
     func test_cloudQuestionClosed_showsTheFailure_whenTheUserSwipedTheQuestionAway() async {
@@ -142,7 +142,7 @@ final class ChatViewModelTests: XCTestCase {
 
         XCTAssertTrue(viewModel.isDraftTooLong)
         XCTAssertEqual(viewModel.draft, longText)
-        XCTAssertEqual(viewModel.userMessageCount, 0)
+        XCTAssertEqual(viewModel.recap.userMessageCount, 0)
     }
 
     func test_latestJodyMessage_isHerNewestMessage() async {
