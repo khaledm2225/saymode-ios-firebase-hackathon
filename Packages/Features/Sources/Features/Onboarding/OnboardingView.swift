@@ -37,29 +37,70 @@ private struct WelcomeScreen: View {
     @ScaledMetric(relativeTo: .body) private var faceSize = 40
 
     var body: some View {
+        // On a normal text size the whole screen fits, so nothing scrolls.
+        // With very large text the words need more room than the screen has, and the screen scrolls.
+        ViewThatFits(in: .vertical) {
+            fittedLayout
+            scrollingLayout
+        }
+    }
+
+    /// The art takes the room the words leave, so the screen never needs to scroll.
+    private var fittedLayout: some View {
+        VStack(alignment: .leading, spacing: DSMetrics.Spacing.md) {
+            header
+            WelcomeHero()
+                .frame(minHeight: DSMetrics.Layout.heroMinHeight, idealHeight: DSMetrics.Layout.heroMinHeight,
+                       maxHeight: .infinity)
+            words
+            startButton
+                .padding(.top, DSMetrics.Spacing.xs)
+        }
+        .padding(DSMetrics.Spacing.lg)
+        .dsReadableWidth()
+        .dsGround()
+        .toolbar(.hidden, for: .navigationBar)
+    }
+
+    private var scrollingLayout: some View {
         FillingScrollView {
             VStack(alignment: .leading, spacing: DSMetrics.Spacing.md) {
-                HStack(spacing: DSMetrics.Spacing.xs) {
-                    JodyFace(size: faceSize)
-                    Text(.features("onboarding.welcome.header"))
-                        .dsFont(.heading)
-                        .foregroundStyle(.ds(.text))
-                }
+                header
                 WelcomeHero()
-                Text(.features("onboarding.welcome.title"))
-                    .dsFont(.display)
-                    .foregroundStyle(.ds(.text))
-                    .accessibilityAddTraits(.isHeader)
-                Text(.features("onboarding.welcome.body"))
-                    .dsFont(.callout)
-                    .foregroundStyle(.ds(.muted))
+                words
             }
         } footer: {
-            Button(action: onStart) {
-                ArrowLabel(text: .features("onboarding.welcome.start"))
-            }
-            .buttonStyle(.sticker(.primary))
+            startButton
         }
+    }
+
+    private var header: some View {
+        HStack(spacing: DSMetrics.Spacing.xs) {
+            JodyFace(size: faceSize)
+            Text(.features("onboarding.welcome.header"))
+                .dsFont(.heading)
+                .foregroundStyle(.ds(.text))
+        }
+    }
+
+    @ViewBuilder
+    private var words: some View {
+        Text(.features("onboarding.welcome.title"))
+            .dsFont(.display)
+            .foregroundStyle(.ds(.text))
+            .fixedSize(horizontal: false, vertical: true)
+            .accessibilityAddTraits(.isHeader)
+        Text(.features("onboarding.welcome.body"))
+            .dsFont(.callout)
+            .foregroundStyle(.ds(.muted))
+            .fixedSize(horizontal: false, vertical: true)
+    }
+
+    private var startButton: some View {
+        Button(action: onStart) {
+            ArrowLabel(text: .features("onboarding.welcome.start"))
+        }
+        .buttonStyle(.sticker(.primary))
     }
 }
 

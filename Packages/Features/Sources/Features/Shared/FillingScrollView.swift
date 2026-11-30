@@ -22,6 +22,8 @@ struct FillingScrollView<Content: View, Footer: View>: View {
                 .dsReadableWidth()
                 .frame(minHeight: proxy.size.height)
             }
+            // A screen that fits does not move under the finger. It scrolls only when its content is taller.
+            .scrollBounceBehavior(.basedOnSize)
             .scrollDismissesKeyboard(.interactively)
         }
         .dsGround()
