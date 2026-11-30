@@ -1,7 +1,7 @@
 import XCTest
 
 /// Proves the DesignSystem components work on screen: Apple's accessibility audit passes,
-/// and every control stays on screen, tappable and at least 44 points, at the default and largest text sizes, in both themes.
+/// and every control stays on screen, tappable and at least 44 points, at the default and largest text sizes.
 @MainActor
 final class DesignSystemGalleryUITests: XCTestCase {
     private enum TextSize: String {
@@ -9,10 +9,6 @@ final class DesignSystemGalleryUITests: XCTestCase {
         case system = ""
         case standard = "large"
         case largest = "accessibility5"
-    }
-
-    private enum Appearance: String {
-        case dark, light
     }
 
     /// The controls each run checks, by accessibility identifier.
@@ -37,11 +33,11 @@ final class DesignSystemGalleryUITests: XCTestCase {
     private let textIdentifiers = [
         "gallery.section.Buttons", "gallery.primary", "gallery.secondary", "gallery.disabled",
         "gallery.section.Cards", "gallery.card.english", "gallery.card.espanol", "gallery.card.intermediate",
-        "gallery.card.microphone",
+        "gallery.card.privacy",
         "gallery.section.Goal tiles", "gallery.tile.Work", "gallery.tile.Travel", "gallery.tile.Interviews",
         "gallery.tile.Everyday talk",
         "gallery.section.Progress and tags", "gallery.progress", "gallery.tag",
-        "gallery.section.Icons", "gallery.section.Characters and avatars", "gallery.end"
+        "gallery.section.Icons", "gallery.section.Characters", "gallery.end"
     ]
 
     override func setUpWithError() throws {
@@ -50,18 +46,14 @@ final class DesignSystemGalleryUITests: XCTestCase {
 
     // MARK: Accessibility audit
 
-    func test_gallery_passesAccessibilityAudit_atStandardTextSize_inDarkTheme() throws {
-        try auditWholeGallery(in: launchGallery(textSize: .standard, appearance: .dark, grain: false), for: pinnedSizeAudit)
-    }
-
-    func test_gallery_passesAccessibilityAudit_atStandardTextSize_inLightTheme() throws {
-        try auditWholeGallery(in: launchGallery(textSize: .standard, appearance: .light), for: pinnedSizeAudit)
+    func test_gallery_passesAccessibilityAudit_atStandardTextSize() throws {
+        try auditWholeGallery(in: launchGallery(textSize: .standard, grain: false), for: pinnedSizeAudit)
     }
 
     /// The Dynamic Type check makes the text smaller and bigger while it runs, which moves the scroll position.
     /// So each text element is scrolled into full view by its identifier, then checked.
     func test_everyText_followsDynamicType() throws {
-        let app = launchGallery(textSize: .system, appearance: .dark)
+        let app = launchGallery(textSize: .system)
         let area = visibleArea(of: app)
         var issues: [String] = []
         for identifier in textIdentifiers {
@@ -78,40 +70,36 @@ final class DesignSystemGalleryUITests: XCTestCase {
         XCTAssertTrue(issues.isEmpty, "Dynamic Type check found:\n" + issues.joined(separator: "\n"))
     }
 
-    func test_gallery_passesAccessibilityAudit_atLargestTextSize_inDarkTheme() throws {
-        try auditWholeGallery(in: launchGallery(textSize: .largest, appearance: .dark, grain: false), for: pinnedSizeAudit)
-    }
-
-    func test_gallery_passesAccessibilityAudit_atLargestTextSize_inLightTheme() throws {
-        try auditWholeGallery(in: launchGallery(textSize: .largest, appearance: .light), for: pinnedSizeAudit)
+    func test_gallery_passesAccessibilityAudit_atLargestTextSize() throws {
+        try auditWholeGallery(in: launchGallery(textSize: .largest, grain: false), for: pinnedSizeAudit)
     }
 
     // MARK: Controls on screen and tappable
 
     func test_everyControl_isOnScreenTappableAndAtLeast44Points_atStandardTextSize() throws {
-        try checkControls(in: launchGallery(textSize: .standard, appearance: .dark))
+        try checkControls(in: launchGallery(textSize: .standard))
     }
 
     func test_everyControl_isOnScreenTappableAndAtLeast44Points_atLargestTextSize() throws {
-        try checkControls(in: launchGallery(textSize: .largest, appearance: .dark))
+        try checkControls(in: launchGallery(textSize: .largest))
     }
 
     func test_disabledButton_isNotEnabled() throws {
-        let app = launchGallery(textSize: .standard, appearance: .dark)
+        let app = launchGallery(textSize: .standard)
         let disabled = app.buttons["gallery.disabled"]
         scroll(to: disabled, in: app)
         XCTAssertFalse(disabled.isEnabled)
     }
 
     func test_selectedCard_reportsTheSelectedTrait() throws {
-        let app = launchGallery(textSize: .standard, appearance: .dark)
+        let app = launchGallery(textSize: .standard)
         let english = app.buttons["gallery.card.english"]
         scroll(to: english, in: app)
         XCTAssertTrue(english.isSelected)
     }
 
     func test_unavailableCard_isNotEnabled() throws {
-        let app = launchGallery(textSize: .standard, appearance: .dark)
+        let app = launchGallery(textSize: .standard)
         let espanol = app.buttons["gallery.card.espanol"]
         scroll(to: espanol, in: app)
         XCTAssertFalse(espanol.isEnabled)
@@ -121,7 +109,7 @@ final class DesignSystemGalleryUITests: XCTestCase {
 
     /// Audits turn the grain off: Apple's contrast check reads rendered pixels and can mistake the grain's
     /// light specks for text color. Text on the plain ground is what the token contrast tests already prove.
-    private func launchGallery(textSize: TextSize, appearance: Appearance, grain: Bool = true) -> XCUIApplication {
+    private func launchGallery(textSize: TextSize, grain: Bool = true) -> XCUIApplication {
         let app = XCUIApplication()
         app.launchEnvironment["SAYMODE_SCREEN"] = "gallery"
         if !grain {
@@ -130,7 +118,6 @@ final class DesignSystemGalleryUITests: XCTestCase {
         if textSize != .system {
             app.launchEnvironment["SAYMODE_DYNAMIC_TYPE"] = textSize.rawValue
         }
-        app.launchEnvironment["SAYMODE_APPEARANCE"] = appearance.rawValue
         app.launch()
         return app
     }

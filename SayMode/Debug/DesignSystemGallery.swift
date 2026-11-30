@@ -3,7 +3,7 @@ import DesignSystem
 import SwiftUI
 
 /// Debug-only screen that shows every DesignSystem component, so UI tests can audit them
-/// at every Dynamic Type size and in both themes. It never ships in a Release build.
+/// at every Dynamic Type size. It never ships in a Release build.
 struct DesignSystemGallery: View {
     @ScaledMetric(relativeTo: .body) private var padding = DSMetrics.Spacing.lg
     @ScaledMetric(relativeTo: .body) private var sectionSpacing = DSMetrics.Spacing.xl
@@ -89,14 +89,14 @@ private struct GalleryCards: View {
             .accessibilityIdentifier("gallery.card.intermediate")
             DSStaticCard {
                 iconAndText {
-                    DSIconTile(.mic, fill: .bubblegum)
+                    DSIconTile(.lock, fill: .bubblegum)
                     VStack(alignment: .leading) {
-                        Text(verbatim: "Microphone").dsFont(.heading).foregroundStyle(.ds(.text))
-                        Text(verbatim: "So Jody can hear you.").dsFont(.caption).foregroundStyle(.ds(.muted))
+                        Text(verbatim: "Privacy policy").dsFont(.heading).foregroundStyle(.ds(.text))
+                        Text(verbatim: "How saymode uses your data.").dsFont(.caption).foregroundStyle(.ds(.muted))
                     }
                 }
             }
-            .accessibilityIdentifier("gallery.card.microphone")
+            .accessibilityIdentifier("gallery.card.privacy")
         }
     }
 }
@@ -160,7 +160,7 @@ private struct GalleryIcons: View {
                     .foregroundStyle(.ds(.text))
             }
             .accessibilityElement(children: .ignore)
-            .accessibilityLabel(Text(verbatim: "All 27 icons"))
+            .accessibilityLabel(Text(verbatim: "All \(DSIcon.allCases.count) icons"))
         }
     }
 }
@@ -171,12 +171,9 @@ private struct GalleryArt: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: spacing) {
-            GallerySectionTitle(text: "Characters and avatars")
+            GallerySectionTitle(text: "Characters")
             GalleryGrid(DSCharacterPose.allCases, columns: AdaptiveColumns.count(preferred: 3, for: dynamicTypeSize), spacing: spacing) { pose in
                 DSCharacterView(pose)
-            }
-            GalleryGrid(DSAvatar.allCases, columns: AdaptiveColumns.count(preferred: 4, for: dynamicTypeSize), spacing: spacing) { avatar in
-                DSAvatarView(avatar)
             }
         }
     }
@@ -209,11 +206,11 @@ private struct GalleryGrid<Item: Hashable, Cell: View>: View {
     }
 }
 
-#Preview("Dark") {
-    DesignSystemGallery().preferredColorScheme(.dark)
+#Preview("Standard text") {
+    DesignSystemGallery()
 }
 
-#Preview("Light, largest text") {
-    DesignSystemGallery().preferredColorScheme(.light).dynamicTypeSize(.accessibility5)
+#Preview("Largest text") {
+    DesignSystemGallery().dynamicTypeSize(.accessibility5)
 }
 #endif

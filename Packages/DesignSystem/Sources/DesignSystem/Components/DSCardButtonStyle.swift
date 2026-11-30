@@ -8,7 +8,7 @@ public struct DSCardButtonStyle: ButtonStyle {
 
     /// - Parameters:
     ///   - fill: The card's fill. Raised by default, sun for the chat card.
-    ///   - line: The outline. It must contrast with the fill: the theme's line on raised, ink on sun.
+    ///   - line: The outline. It must contrast with the fill: the cream line on raised, ink on sun.
     public init(fill: DSColor = .raised, line: DSColor = .line) {
         self.fill = fill
         self.line = line

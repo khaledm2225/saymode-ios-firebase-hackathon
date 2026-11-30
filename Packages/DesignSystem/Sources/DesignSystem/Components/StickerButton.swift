@@ -4,7 +4,7 @@ import SwiftUI
 public enum StickerButtonKind: CaseIterable, Sendable {
     /// The main action: bubblegum fill.
     case primary
-    /// A secondary action: raised fill with the theme's line color.
+    /// A secondary action: raised fill with the cream line color.
     case secondary
 }
 

@@ -12,7 +12,7 @@ final class StickerButtonAppearanceTests: XCTestCase {
         XCTAssertTrue(look.castsShadow)
     }
 
-    func test_secondary_isRaisedWithThemeLine() {
+    func test_secondary_isRaisedWithCreamLine() {
         let look = StickerButtonAppearance(kind: .secondary, isEnabled: true)
         XCTAssertEqual(look.fill, .raised)
         XCTAssertEqual(look.line, .line)
@@ -51,7 +51,7 @@ final class StickerButtonAppearanceTests: XCTestCase {
 }
 
 final class SelectableCardAppearanceTests: XCTestCase {
-    func test_unselected_isRaisedWithThemeLineAndEmptyIndicator() {
+    func test_unselected_isRaisedWithCreamLineAndEmptyIndicator() {
         let look = SelectableCardAppearance(state: .unselected)
         XCTAssertEqual(look.fill, .raised)
         XCTAssertEqual(look.line, .line)
@@ -93,7 +93,7 @@ final class SelectableCardAppearanceTests: XCTestCase {
 }
 
 final class RoundStickerAppearanceTests: XCTestCase {
-    func test_enabled_isRaisedWithThemeLineAndSmallShadow() {
+    func test_enabled_isRaisedWithCreamLineAndSmallShadow() {
         let look = RoundStickerAppearance(isEnabled: true)
         XCTAssertEqual(look.fill, .raised)
         XCTAssertEqual(look.line, .line)
@@ -171,25 +171,6 @@ final class ArtAssetTests: XCTestCase {
     func test_everyCharacterPose_isBundled() {
         for pose in DSCharacterPose.allCases {
             XCTAssertNotNil(pose.uiImage, "\(pose)")
-        }
-    }
-
-    /// The avatar view cuts each image into a circle, so the art must be square and sharp
-    /// even when the avatar fills the width of the screen at the largest text sizes.
-    func test_everyAvatar_isSquareAndAtLeast1024Pixels() throws {
-        for avatar in DSAvatar.allCases {
-            let image = try XCTUnwrap(avatar.uiImage, "\(avatar)")
-            let pixelWidth = image.size.width * image.scale
-            let pixelHeight = image.size.height * image.scale
-            XCTAssertEqual(pixelWidth, pixelHeight, "\(avatar) is not square")
-            XCTAssertGreaterThanOrEqual(pixelWidth, 1024, "\(avatar) is too small to stay sharp")
-        }
-    }
-
-    func test_eightAvatars_areBundled() {
-        XCTAssertEqual(DSAvatar.allCases.count, 8)
-        for avatar in DSAvatar.allCases {
-            XCTAssertNotNil(avatar.uiImage, "\(avatar)")
         }
     }
 
