@@ -72,6 +72,8 @@ public enum DSMetrics {
         /// The share of the window height the welcome art may take. On today's iPhones the art
         /// takes about 0.61 of it, so the limit only acts in a wide or a short window.
         public static let heroHeightShare: CGFloat = 0.62
+        /// The smallest the welcome art may get. With less room than this, the Welcome screen scrolls instead.
+        public static let heroMinHeight: CGFloat = 240
         /// The share of the chat card art's height that the card's text keeps clear beside it.
         public static let chatArtInsetShare: CGFloat = 0.6
     }
