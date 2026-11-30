@@ -52,7 +52,6 @@ private struct DebugScreen: View {
             // A pinned size is a range of one size. With no size given, the full range keeps the system setting live.
             DesignSystemGallery()
                 .dynamicTypeSize(options.dynamicTypeSize.map { $0...$0 } ?? DynamicTypeSize.xSmall...DynamicTypeSize.accessibility5)
-                .preferredColorScheme(options.colorScheme)
                 .environment(\.dsShowsGroundGrain, options.showsGroundGrain)
         }
     }

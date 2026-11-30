@@ -16,12 +16,6 @@ extension DSCharacterPose {
     }
 }
 
-extension DSAvatar {
-    var uiImage: UIImage? {
-        UIImage(named: assetName, in: DSResources.bundle, with: nil)
-    }
-}
-
 extension DSTexture {
     var uiImage: UIImage? {
         UIImage(named: assetName, in: DSResources.bundle, with: nil)

@@ -7,46 +7,44 @@ final class ColorTokenTests: XCTestCase {
     private let dark = UITraitCollection(userInterfaceStyle: .dark)
     private let light = UITraitCollection(userInterfaceStyle: .light)
 
-    /// Each color token and the design-tokens.json paths for its dark and light values.
-    private let expectations: [(token: DSColor, dark: String, light: String)] = [
-        (.groundTop, "color.dark.ground.top", "color.light.background"),
-        (.groundMid, "color.dark.ground.mid", "color.light.background"),
-        (.groundBottom, "color.dark.ground.bottom", "color.light.background"),
-        (.surface, "color.dark.surface", "color.light.surface"),
-        (.raised, "color.dark.raised", "color.light.raised"),
-        (.edge, "color.dark.edge", "color.light.edge"),
-        (.field, "color.dark.field", "color.light.field"),
-        (.text, "color.dark.text", "color.light.text"),
-        (.line, "color.dark.line", "color.light.line"),
-        (.shadow, "color.dark.shadow", "color.light.shadow"),
-        (.muted, "color.dark.muted", "color.light.muted"),
-        (.sunTint, "color.dark.sunTint", "color.light.sunTint"),
-        (.sun, "color.accent.sun", "color.accent.sun"),
-        (.bubblegum, "color.accent.bubblegum", "color.accent.bubblegum"),
-        (.popBlue, "color.accent.popBlue", "color.accent.popBlue"),
-        (.ink, "color.accent.ink", "color.accent.ink"),
-        (.vignette, "color.dark.ground.vignette.color", "color.dark.ground.vignette.color")
+    /// Each color token and the design-tokens.json path of its value.
+    private let expectations: [(token: DSColor, path: String)] = [
+        (.groundTop, "color.dark.ground.top"),
+        (.groundMid, "color.dark.ground.mid"),
+        (.groundBottom, "color.dark.ground.bottom"),
+        (.surface, "color.dark.surface"),
+        (.raised, "color.dark.raised"),
+        (.edge, "color.dark.edge"),
+        (.field, "color.dark.field"),
+        (.text, "color.dark.text"),
+        (.line, "color.dark.line"),
+        (.shadow, "color.dark.shadow"),
+        (.muted, "color.dark.muted"),
+        (.sunTint, "color.dark.sunTint"),
+        (.sun, "color.accent.sun"),
+        (.bubblegum, "color.accent.bubblegum"),
+        (.popBlue, "color.accent.popBlue"),
+        (.ink, "color.accent.ink"),
+        (.vignette, "color.dark.ground.vignette.color")
     ]
 
-    func test_everyColorToken_matchesDesignTokensFile_inDarkTheme() throws {
+    func test_everyColorToken_matchesDesignTokensFile() throws {
         let file = try TokenFile()
         for expectation in expectations {
             let resolved = try resolve(expectation.token, in: dark)
-            XCTAssertEqual(resolved, try file.string(expectation.dark).uppercased(), "\(expectation.token) in dark")
+            XCTAssertEqual(resolved, try file.string(expectation.path).uppercased(), "\(expectation.token)")
         }
     }
 
-    func test_everyColorToken_matchesDesignTokensFile_inLightTheme() throws {
-        let file = try TokenFile()
-        for expectation in expectations {
-            let resolved = try resolve(expectation.token, in: light)
-            XCTAssertEqual(resolved, try file.string(expectation.light).uppercased(), "\(expectation.token) in light")
+    /// The app is dark only. A color that changed with the system appearance would bring a second theme back.
+    func test_everyColorToken_isTheSame_whateverTheSystemAppearance() throws {
+        for token in DSColor.allCases {
+            XCTAssertEqual(try resolve(token, in: light), try resolve(token, in: dark), "\(token)")
         }
     }
 
-    func test_speechBubble_staysWhiteInBothThemes() throws {
+    func test_speechBubble_isWhite() throws {
         XCTAssertEqual(try resolve(.bubble, in: dark), "#FFFFFF")
-        XCTAssertEqual(try resolve(.bubble, in: light), "#FFFFFF")
     }
 
     func test_everyColorToken_isCovered() {

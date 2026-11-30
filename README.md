@@ -124,7 +124,7 @@ To open the app without a Firebase project, for UI work, launch a debug build wi
 
 ## Credits
 
-- The character art, the avatars and the logo were made with ChatGPT image generation and edited by the author.
+- The character art and the logo were made with ChatGPT image generation and edited by the author.
 - Fonts: Bricolage Grotesque and Plus Jakarta Sans, both under the SIL Open Font License. The license files are in `Packages/DesignSystem/Sources/DesignSystem/Resources`.
 - Firebase Apple SDK, under the Apache License 2.0.
 

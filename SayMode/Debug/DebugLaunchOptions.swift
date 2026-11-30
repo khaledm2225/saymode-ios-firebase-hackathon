@@ -2,8 +2,8 @@
 import SwiftUI
 
 /// Debug-only launch options that UI tests pass through the launch environment.
-/// They pick a screen, a text size, an appearance and whether the ground shows its grain,
-/// so tests can check every Dynamic Type size and both themes.
+/// They pick a screen, a text size and whether the ground shows its grain,
+/// so tests can check every Dynamic Type size.
 struct DebugLaunchOptions {
     enum Screen: String {
         case gallery
@@ -11,12 +11,10 @@ struct DebugLaunchOptions {
 
     static let screenKey = "SAYMODE_SCREEN"
     static let dynamicTypeKey = "SAYMODE_DYNAMIC_TYPE"
-    static let appearanceKey = "SAYMODE_APPEARANCE"
     static let grainKey = "SAYMODE_GRAIN"
 
     let screen: Screen
     let dynamicTypeSize: DynamicTypeSize?
-    let colorScheme: ColorScheme?
     /// False when a test asks for the ground without its grain ("off").
     let showsGroundGrain: Bool
 
@@ -25,7 +23,6 @@ struct DebugLaunchOptions {
         guard let rawScreen = environment[screenKey], let screen = Screen(rawValue: rawScreen) else { return nil }
         return DebugLaunchOptions(screen: screen,
                                   dynamicTypeSize: environment[dynamicTypeKey].flatMap(dynamicTypeSize(named:)),
-                                  colorScheme: environment[appearanceKey].flatMap(colorScheme(named:)),
                                   showsGroundGrain: environment[grainKey] != "off")
     }
 
@@ -43,14 +40,6 @@ struct DebugLaunchOptions {
         case "accessibility3": .accessibility3
         case "accessibility4": .accessibility4
         case "accessibility5": .accessibility5
-        default: nil
-        }
-    }
-
-    private static func colorScheme(named name: String) -> ColorScheme? {
-        switch name {
-        case "dark": .dark
-        case "light": .light
         default: nil
         }
     }

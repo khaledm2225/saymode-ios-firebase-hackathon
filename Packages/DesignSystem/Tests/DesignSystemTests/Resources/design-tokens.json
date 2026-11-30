@@ -34,21 +34,6 @@
       "shadow": "#FFF3E6",
       "muted": "#B3A699",
       "sunTint": "#332B12"
-    },
-    "light": {
-      "background": "#FFF3E6",
-      "surface": "#FFFFFF",
-      "raised": "#FFFFFF",
-      "edge": "#141414",
-      "field": "#141414",
-      "text": "#141414",
-      "line": "#141414",
-      "shadow": "#141414",
-      "muted": "#6B5E55",
-      "sunTint": "#FFF5C2",
-      "bubblegumTint": "#FFE3F0",
-      "popBlueTint": "#E3ECFF",
-      "divider": "#E8DCCD"
     }
   },
   "font": {
@@ -78,15 +63,13 @@
       "x": 4,
       "y": 4,
       "blur": 0,
-      "colorDark": "#FFF3E6",
-      "colorLight": "#141414"
+      "colorDark": "#FFF3E6"
     },
     "small": {
       "x": 3,
       "y": 3,
       "blur": 0,
-      "colorDark": "#FFF3E6",
-      "colorLight": "#141414"
+      "colorDark": "#FFF3E6"
     }
   },
   "radius": {
@@ -108,14 +91,12 @@
     "bubblegumOnGround": 5.55,
     "inkOnSun": 12.71,
     "inkOnBubblegum": 6.05,
-    "inkOnPopBlue": 4.8,
-    "mutedOnCreamLight": 5.72
+    "inkOnPopBlue": 4.8
   },
   "defaultTheme": "dark",
   "rules": {
     "lineOnFill": "ink on sun, bubblegum, popBlue and white; cream on dark fills",
-    "shadowOnSurface": "cream on dark surfaces, ink on light surfaces",
-    "staticCards": "no shadow; dark: surface fill with edge outline; light: white fill with ink outline",
-    "signInWithApple": "white style on dark, black style on light"
+    "shadowOnSurface": "cream on dark surfaces",
+    "staticCards": "no shadow; surface fill with edge outline"
   }
 }

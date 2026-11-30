@@ -3,15 +3,14 @@ import XCTest
 @testable import DesignSystem
 
 final class IconTests: XCTestCase {
-    /// The file names in the kit's assets/icons folder.
+    /// The kit icons the app draws, by their file names in the kit's assets/icons folder.
     private let kitIconNames: Set<String> = [
-        "arrow", "back", "check", "cloud", "everyday", "eye", "fix", "globe", "goal", "home",
-        "interview", "lesson", "lock", "mail", "mic", "notebook", "phone", "play", "profile",
-        "progress", "search", "speaker", "talk", "travel", "word", "work", "x"
+        "arrow", "back", "check", "cloud", "everyday", "fix", "goal", "home", "interview",
+        "lock", "phone", "progress", "talk", "travel", "word", "work", "x"
     ]
 
-    func test_iconSet_hasExactlyTheKitsTwentySevenIcons() {
-        XCTAssertEqual(DSIcon.allCases.count, 27)
+    func test_iconSet_hasExactlyTheSeventeenKitIconsTheAppDraws() {
+        XCTAssertEqual(DSIcon.allCases.count, 17)
         XCTAssertEqual(Set(DSIcon.allCases.map(\.kitName)), kitIconNames)
     }
 
@@ -27,12 +26,6 @@ final class IconTests: XCTestCase {
         for icon in DSIcon.allCases {
             let bounds = try icon.cgPath().boundingBoxOfPath
             XCTAssertTrue(canvas.contains(bounds), "\(icon) spills outside the canvas: \(bounds)")
-        }
-    }
-
-    func test_onlyPlay_isFilled_everyOtherIconIsStroked() {
-        for icon in DSIcon.allCases {
-            XCTAssertEqual(icon.isFilled, icon == .play, "\(icon)")
         }
     }
 

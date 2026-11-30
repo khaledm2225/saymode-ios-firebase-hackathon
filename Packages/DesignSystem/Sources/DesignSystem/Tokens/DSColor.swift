@@ -1,9 +1,9 @@
 import SwiftUI
 
 /// Every color in the Jody and Pip design system.
-/// Each token is an asset catalog color with a light (Any) and a dark appearance, so SwiftUI switches themes by itself.
+/// The app is dark only, so each token is an asset catalog color with one value, whatever the system appearance.
 public enum DSColor: String, CaseIterable, Sendable {
-    /// Ground fade, top layer. Dark: #211C18. Light: cream.
+    /// Ground fade, top layer, the lightest part of the ground.
     case groundTop
     /// Ground fade, middle layer.
     case groundMid
@@ -19,9 +19,9 @@ public enum DSColor: String, CaseIterable, Sendable {
     case field
     /// Main text.
     case text
-    /// Lines on dark fills (cream) or light fills (ink).
+    /// Lines on dark fills. Cream.
     case line
-    /// Hard shadows: cream on dark, ink on light.
+    /// Hard shadows. Cream, so they show on the dark ground.
     case shadow
     /// Secondary text.
     case muted
@@ -35,7 +35,7 @@ public enum DSColor: String, CaseIterable, Sendable {
     case popBlue
     /// Text and lines on accent fills.
     case ink
-    /// Speech bubbles and tags. White in both themes.
+    /// Speech bubbles and tags. White, like the bubbles in the art.
     case bubble
     /// The dark ground's vignette, black in design-tokens.json. Opacity comes from DSMetrics.Ground.
     case vignette

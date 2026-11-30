@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Jody and Pip art from the kit. Every image has a white sticker border, so it works on both themes.
+/// Jody and Pip art from the kit. Every image has a white sticker border, so it reads clearly on the dark ground.
 public enum DSCharacterPose: String, CaseIterable, Sendable {
     case hey
     case nailedIt
@@ -33,20 +33,6 @@ public enum DSCharacterPose: String, CaseIterable, Sendable {
     }
 }
 
-/// The 8 avatar stickers the user can pick.
-public enum DSAvatar: Int, CaseIterable, Sendable, Identifiable {
-    case avatar1 = 1, avatar2, avatar3, avatar4, avatar5, avatar6, avatar7, avatar8
-
-    public var id: Int { rawValue }
-
-    var assetName: String { "avatar-\(rawValue)" }
-
-    /// What VoiceOver reads for the avatar.
-    public var accessibilityLabel: LocalizedStringResource {
-        LocalizedStringResource("Avatar \(rawValue)", bundle: .atURL(Bundle.module.bundleURL))
-    }
-}
-
 /// Textures for the ground.
 public enum DSTexture: String, CaseIterable, Sendable {
     /// Seamless cream grain, tiled on the dark ground.
@@ -71,35 +57,6 @@ public struct DSCharacterView: View {
         Image(pose.assetName, bundle: .module, label: Text(pose.accessibilityLabel))
             .resizable()
             .scaledToFit()
-    }
-}
-
-/// Shows an avatar as a round sticker at a size set by its container.
-/// The art is square, so the view cuts it into a circle and draws the sticker edge in code:
-/// an ink outline on the art, a white sticker ring, and an ink line around the ring.
-/// It casts no shadow: only a tappable avatar does, through the button style that wraps it.
-public struct DSAvatarView: View {
-    private let avatar: DSAvatar
-
-    public init(_ avatar: DSAvatar) {
-        self.avatar = avatar
-    }
-
-    public var body: some View {
-        Image(avatar.assetName, bundle: .module, label: Text(avatar.accessibilityLabel))
-            .resizable()
-            .scaledToFit()
-            .clipShape(.circle)
-            .overlay {
-                Circle().strokeBorder(.ds(.ink), lineWidth: DSMetrics.Stroke.interactive)
-            }
-            .padding(DSMetrics.Stroke.stickerEdge)
-            .background {
-                Circle().fill(.ds(.bubble))
-            }
-            .overlay {
-                Circle().strokeBorder(.ds(.ink), lineWidth: DSMetrics.Stroke.interactive)
-            }
     }
 }
 

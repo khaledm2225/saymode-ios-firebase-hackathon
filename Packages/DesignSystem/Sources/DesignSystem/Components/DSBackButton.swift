@@ -66,7 +66,7 @@ struct RoundStickerAppearance: Equatable {
     }
 }
 
-/// A circle with a raised fill, the theme's line and a small shadow that the button presses into.
+/// A circle with a raised fill, the cream line and a small shadow that the button presses into.
 struct RoundStickerButtonStyle: ButtonStyle {
     var isProminent = false
 
