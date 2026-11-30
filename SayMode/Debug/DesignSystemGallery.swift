@@ -84,7 +84,7 @@ private struct GalleryCards: View {
                 .accessibilityIdentifier("gallery.card.espanol")
             SelectableCard(title: Text(verbatim: "Intermediate"), subtitle: Text(verbatim: "I can have simple talks."),
                            state: .unselected) {} leading: {
-                DSIconTile(.progress, fill: .sun)
+                DSIconTile(.talk, fill: .sun)
             }
             .accessibilityIdentifier("gallery.card.intermediate")
             DSStaticCard {

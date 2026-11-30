@@ -55,10 +55,6 @@ public final class ChatViewModel {
         entries.compactMap(\.message)
     }
 
-    public var userMessageCount: Int {
-        messages.count { $0.author == .user }
-    }
-
     /// The chat and its fixed mistakes, for the progress summary.
     public var recap: ChatRecap {
         ChatRecap(messages: messages, fixes: entries.compactMap(\.fix))

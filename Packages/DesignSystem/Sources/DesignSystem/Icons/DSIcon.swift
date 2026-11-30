@@ -4,11 +4,8 @@ import SwiftUI
 /// The kit icons the app uses, drawn in code from their SVG source on a 24 point canvas with a 2.2 point stroke.
 /// The app never uses SF Symbols.
 public enum DSIcon: String, CaseIterable, Sendable {
-    case arrow, back, check, cloud, everyday, fix, goal, home, interview
-    case lock, phone, progress, talk, travel, word, work, x
-
-    /// The icon's file name in the kit's assets/icons folder.
-    public var kitName: String { rawValue }
+    case arrow, back, check, cloud, everyday, fix, interview
+    case lock, phone, talk, travel, word, work, x
 
     /// The icons are drawn on a square canvas of this size.
     public static let canvasSize: CGFloat = 24
@@ -50,12 +47,9 @@ public enum DSIcon: String, CaseIterable, Sendable {
         case .everyday: [.path("M4 4h10a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1H8.5L5 15v-3H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"),
                          .path("M18 9h2a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-1v3l-4-3h-4a1 1 0 0 1-1-1v-1")]
         case .fix: [.path("M4 20l4-1L19 8l-3-3L5 16z"), .path("M14 7l3 3")]
-        case .goal: [.circle(12, 12, 9), .circle(12, 12, 5), .circle(12, 12, 1.2)]
-        case .home: [.path("M4 11.5 12 5l8 6.5V20a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z")]
         case .interview: [.circle(9, 9, 3.5), .path("M3 20c1-3.5 3.5-5 6-5s5 1.5 6 5"), .path("M15 3h6v4.5h-3.5L15 10z")]
         case .lock: [.roundedRect(5, 11, 14, 10, 2.5), .path("M8 11V8a4 4 0 0 1 8 0v3")]
         case .phone: [.roundedRect(6, 2, 12, 20, 3), .path("M11 18h2")]
-        case .progress: [.path("M5 20v-6M12 20V6M19 20v-10")]
         case .talk: [.path("M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-7l-5 4v-4H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z")]
         case .travel: [.path("M21 3 3 10.5l7 2.5 2.5 7z"), .path("M10 13 21 3")]
         case .word: [.circle(10.5, 10.5, 6.5), .path("M15.5 15.5 20 20M8 12.5l2.5-5 2.5 5M8.8 11h3.4")]
