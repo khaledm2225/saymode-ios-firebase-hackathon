@@ -41,7 +41,7 @@ extension ChatMessage {
 extension JodyReply {
     static let sample = JodyReply(
         message: ChatMessage(author: .jody(.onDevice), text: "¡Qué bien! ¿Vas al gimnasio todos los días?"),
-        fix: MistakeFix(wrote: "voy a el gimnasio", better: "voy al gimnasio", reason: "In Spanish, a + el (the) joins into al.")
+        fix: MistakeFix(wrote: "voy a el gimnasio", better: "voy al gimnasio", reason: "In Spanish, a + el (the) joins into al.", source: .onDevice)
     )
 }
 

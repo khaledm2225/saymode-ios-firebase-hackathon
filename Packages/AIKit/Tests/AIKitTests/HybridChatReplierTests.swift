@@ -70,7 +70,19 @@ final class HybridChatReplierTests: XCTestCase {
 
         XCTAssertEqual(reply.message.text, "¡Qué bien! ¿Vas al gimnasio todos los días?")
         XCTAssertEqual(reply.message.author, .jody(.onDevice))
-        XCTAssertEqual(reply.fix, MistakeFix(wrote: "voy a el gimnasio", better: "voy al gimnasio", reason: "In Spanish, a + el (the) joins into al."))
+        XCTAssertEqual(reply.fix, MistakeFix(wrote: "voy a el gimnasio", better: "voy al gimnasio", reason: "In Spanish, a + el (the) joins into al.", source: .onDevice))
+    }
+
+    func test_reply_marksTheFixAsWrittenInCloud_whenTheOnDeviceModelHasNoFix() async throws {
+        // The on-device model writes Jody's message but holds no fix, so the cloud model writes the fix.
+        let onDeviceEngine = EngineSpy(answering: AdvancedChatDraft.sample)
+        let cloudEngine = EngineSpy(answering: FixDraft.sample)
+        let replier = HybridChatReplier(generator: .make(onDeviceEngine: onDeviceEngine, cloudEngine: cloudEngine))
+
+        let reply = try await replier.reply(to: history, for: plan(.advanced))
+
+        XCTAssertEqual(reply.message.author, .jody(.onDevice))
+        XCTAssertEqual(reply.fix?.source, .cloud)
     }
 
     func test_reply_comesWithAPhraseToTry_forABeginner() async throws {
