@@ -6,11 +6,11 @@ final class IconTests: XCTestCase {
     /// The kit icons the app draws, by their file names in the kit's assets/icons folder.
     private let kitIconNames: Set<String> = [
         "arrow", "back", "check", "cloud", "everyday", "fix", "interview",
-        "lock", "phone", "talk", "travel", "word", "work", "x"
+        "lock", "phone", "speaker", "talk", "travel", "word", "work", "x"
     ]
 
-    func test_iconSet_hasExactlyTheFourteenKitIconsTheAppDraws() {
-        XCTAssertEqual(DSIcon.allCases.count, 14)
+    func test_iconSet_hasExactlyTheFifteenKitIconsTheAppDraws() {
+        XCTAssertEqual(DSIcon.allCases.count, 15)
         XCTAssertEqual(Set(DSIcon.allCases.map(\.rawValue)), kitIconNames)
     }
 

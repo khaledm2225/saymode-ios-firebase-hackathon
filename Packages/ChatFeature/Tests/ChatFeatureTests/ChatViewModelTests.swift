@@ -6,6 +6,7 @@ import Domain
 final class ChatViewModelTests: XCTestCase {
     private let replier = ChatReplierSpy()
     private let consent = CloudConsentSpy()
+    private let speaker = MessageSpeakerSpy()
 
     func test_open_showsJodysOpeningMessage() async {
         let viewModel = makeViewModel()
@@ -153,8 +154,111 @@ final class ChatViewModelTests: XCTestCase {
         XCTAssertEqual(viewModel.latestJodyMessage, JodyReply.sample.message)
     }
 
+    func test_toggleReading_readsTheMessageAloud_eachPartWithTheVoiceOfItsLanguage() async {
+        let viewModel = makeViewModel()
+
+        let reading = await startReading(.jodyToBeginner, with: viewModel)
+
+        XCTAssertEqual(viewModel.speakingMessageID, ChatMessage.jodyToBeginner.id)
+        XCTAssertEqual(speaker.readings, [[
+            SpokenPassage(text: "How is your morning going?", language: .english),
+            SpokenPassage(text: "Say it in Spanish", language: .english),
+            SpokenPassage(text: "Muy bien, gracias", language: .spanish)
+        ]])
+        await finish(reading)
+    }
+
+    func test_toggleReading_stopsTheReading_whenTheMessageIsBeingRead() async {
+        let viewModel = makeViewModel()
+        let reading = await startReading(.jodyToBeginner, with: viewModel)
+
+        await viewModel.toggleReading(of: .jodyToBeginner)
+        await reading.value
+
+        XCTAssertNil(viewModel.speakingMessageID)
+        XCTAssertFalse(speaker.isReading)
+        XCTAssertEqual(speaker.readings.count, 1)
+    }
+
+    func test_toggleReading_ofAnotherMessage_stopsTheFirstAndReadsTheNewOne() async {
+        let viewModel = makeViewModel()
+        let firstReading = await startReading(.jodyToBeginner, with: viewModel)
+
+        let secondReading = await startReading(.jodyOpening, with: viewModel)
+        await firstReading.value
+
+        XCTAssertEqual(viewModel.speakingMessageID, ChatMessage.jodyOpening.id)
+        XCTAssertEqual(speaker.readings.last?.map(\.text), ["¿Qué tal tu mañana?"])
+        await finish(secondReading)
+    }
+
+    func test_toggleReading_keepsReading_whenTheSameMessageWasStoppedAndStartedAgain() async {
+        let viewModel = makeViewModel()
+        let stoppedReading = await startReading(.jodyToBeginner, with: viewModel)
+        await viewModel.toggleReading(of: .jodyToBeginner)
+
+        let newReading = await startReading(.jodyToBeginner, with: viewModel)
+        await stoppedReading.value
+
+        XCTAssertEqual(viewModel.speakingMessageID, ChatMessage.jodyToBeginner.id)
+        await finish(newReading)
+    }
+
+    func test_speakingMessageID_isNil_afterTheReadingEndsByItself() async {
+        let viewModel = makeViewModel()
+        let reading = await startReading(.jodyToBeginner, with: viewModel)
+
+        speaker.finishReading()
+        await reading.value
+
+        XCTAssertNil(viewModel.speakingMessageID)
+    }
+
+    func test_chatClosed_stopsTheReading() async {
+        let viewModel = makeViewModel()
+        let reading = await startReading(.jodyToBeginner, with: viewModel)
+
+        viewModel.chatClosed()
+        await reading.value
+
+        XCTAssertNil(viewModel.speakingMessageID)
+        XCTAssertFalse(speaker.isReading)
+    }
+
+    func test_canReadAloud_isTrue_whenEveryLanguageOfTheMessageHasAVoice() {
+        XCTAssertTrue(makeViewModel().canReadAloud(.jodyToBeginner))
+    }
+
+    func test_canReadAloud_isFalse_whenALanguageOfTheMessageHasNoVoice() {
+        speaker.languagesWithoutVoice = [.spanish]
+
+        XCTAssertFalse(makeViewModel().canReadAloud(.jodyToBeginner))
+    }
+
+    func test_toggleReading_readsNothing_whenALanguageOfTheMessageHasNoVoice() async {
+        speaker.languagesWithoutVoice = [.spanish]
+        let viewModel = makeViewModel()
+
+        await viewModel.toggleReading(of: .jodyToBeginner)
+
+        XCTAssertNil(viewModel.speakingMessageID)
+        XCTAssertEqual(speaker.readings, [])
+    }
+
     private func makeViewModel() -> ChatViewModel {
-        ChatViewModel(useCase: ChatWithJodyUseCase(replier: replier), consent: consent, plan: .sample)
+        ChatViewModel(useCase: ChatWithJodyUseCase(replier: replier), consent: consent, speaker: speaker, plan: .sample)
+    }
+
+    /// Taps the speaker of a message and returns once the voice has it. The reading goes on until it is stopped or ended.
+    private func startReading(_ message: ChatMessage, with viewModel: ChatViewModel) async -> Task<Void, Never> {
+        let reading = Task { await viewModel.toggleReading(of: message) }
+        await speaker.waitUntilAskedToRead()
+        return reading
+    }
+
+    private func finish(_ reading: Task<Void, Never>) async {
+        speaker.finishReading()
+        await reading.value
     }
 
     private func makeOpenViewModel(writing draft: String) async -> ChatViewModel {
