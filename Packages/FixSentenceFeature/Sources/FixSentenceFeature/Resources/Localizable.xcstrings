@@ -1,0 +1,94 @@
+{
+  "sourceLanguage": "en",
+  "version": "1.0",
+  "strings": {
+    "fix.button": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fix it"
+          }
+        }
+      }
+    },
+    "fix.error.couldNotFix": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jody couldn't fix it. Try again."
+          }
+        }
+      }
+    },
+    "fix.error.tooLong %lld": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That sentence is too long. Keep it under %lld characters."
+          }
+        }
+      }
+    },
+    "fix.field.label %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your sentence in %@"
+          }
+        }
+      }
+    },
+    "fix.field.placeholder": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Write a sentence"
+          }
+        }
+      }
+    },
+    "fix.jody": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Write it your way. I'll fix it."
+          }
+        }
+      }
+    },
+    "fix.right.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your sentence is already right."
+          }
+        }
+      }
+    },
+    "fix.right.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nailed it"
+          }
+        }
+      }
+    }
+  }
+}

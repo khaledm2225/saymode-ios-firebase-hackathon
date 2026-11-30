@@ -16,16 +16,37 @@
       "path": "Packages/AIKit",
     }, {
       "kind": "local",
+      "path": "Packages/AppFlow",
+    }, {
+      "kind": "local",
+      "path": "Packages/ChatFeature",
+    }, {
+      "kind": "local",
       "path": "Packages/DesignSystem",
     }, {
       "kind": "local",
       "path": "Packages/Domain",
     }, {
       "kind": "local",
-      "path": "Packages/Features",
+      "path": "Packages/ExplainWordFeature",
     }, {
       "kind": "local",
       "path": "Packages/FirebaseKit",
+    }, {
+      "kind": "local",
+      "path": "Packages/FixSentenceFeature",
+    }, {
+      "kind": "local",
+      "path": "Packages/HomeFeature",
+    }, {
+      "kind": "local",
+      "path": "Packages/OnboardingFeature",
+    }, {
+      "kind": "local",
+      "path": "Packages/SettingsFeature",
+    }, {
+      "kind": "local",
+      "path": "Packages/SharedUI",
     },
   ],
   "files": [
@@ -56,16 +77,34 @@
           "product-name": "AIKit",
           "build-phase": { "build-phase": "frameworks" },
         }, {
+          "product-name": "AppFlow",
+          "build-phase": { "build-phase": "frameworks" },
+        }, {
+          "product-name": "ChatFeature",
+          "build-phase": { "build-phase": "frameworks" },
+        }, {
           "product-name": "DesignSystem",
           "build-phase": { "build-phase": "frameworks" },
         }, {
           "product-name": "Domain",
           "build-phase": { "build-phase": "frameworks" },
         }, {
-          "product-name": "Features",
+          "product-name": "ExplainWordFeature",
           "build-phase": { "build-phase": "frameworks" },
         }, {
           "product-name": "FirebaseKit",
+          "build-phase": { "build-phase": "frameworks" },
+        }, {
+          "product-name": "FixSentenceFeature",
+          "build-phase": { "build-phase": "frameworks" },
+        }, {
+          "product-name": "HomeFeature",
+          "build-phase": { "build-phase": "frameworks" },
+        }, {
+          "product-name": "OnboardingFeature",
+          "build-phase": { "build-phase": "frameworks" },
+        }, {
+          "product-name": "SettingsFeature",
           "build-phase": { "build-phase": "frameworks" },
         },
       ],

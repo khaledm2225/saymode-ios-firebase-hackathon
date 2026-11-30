@@ -1,8 +1,14 @@
 import AIKit
+import AppFlow
+import ChatFeature
 import Domain
-import Features
+import ExplainWordFeature
+import FixSentenceFeature
 import Foundation
 import FirebaseKit
+import HomeFeature
+import OnboardingFeature
+import SettingsFeature
 
 /// The one place that creates the real parts of the app and connects them.
 /// Screens get what they need from here and never build a dependency themselves.

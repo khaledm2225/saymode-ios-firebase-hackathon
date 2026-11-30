@@ -1,0 +1,72 @@
+{
+  "sourceLanguage": "en",
+  "version": "1.0",
+  "strings": {
+    "word.button": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Explain it"
+          }
+        }
+      }
+    },
+    "word.error.couldNotExplain": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jody couldn't explain it. Try again."
+          }
+        }
+      }
+    },
+    "word.error.tooLong %lld": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That word is too long. Keep it under %lld characters."
+          }
+        }
+      }
+    },
+    "word.field.label %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A %@ word"
+          }
+        }
+      }
+    },
+    "word.field.placeholder": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Write a word"
+          }
+        }
+      }
+    },
+    "word.jody %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Give me any %@ word."
+          }
+        }
+      }
+    }
+  }
+}
