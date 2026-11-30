@@ -16,6 +16,26 @@ final class ChatViewModelTests: XCTestCase {
         XCTAssertFalse(viewModel.isJodyTyping)
     }
 
+    func test_open_keepsThePhraseToTry_thatCameWithJodysOpeningMessage() async {
+        replier.opening = .success(ChatMessage(author: .jody(.onDevice), text: "How is your morning going?", phraseToTry: "Muy bien, gracias"))
+        let viewModel = makeViewModel()
+
+        await viewModel.open()
+
+        XCTAssertEqual(viewModel.latestJodyMessage?.phraseToTry, "Muy bien, gracias")
+    }
+
+    func test_send_keepsTheTranslation_thatCameWithJodysReply() async {
+        let message = ChatMessage(author: .jody(.cloud), text: "¿Vas al gimnasio todos los días?", translation: "Do you go to the gym every day?")
+        replier.reply = .success(JodyReply(message: message, fix: nil))
+        let viewModel = await makeOpenViewModel(writing: "Hoy voy al gimnasio.")
+
+        await viewModel.send()
+
+        XCTAssertEqual(viewModel.entries.last, .message(message))
+        XCTAssertEqual(viewModel.latestJodyMessage?.translation, "Do you go to the gym every day?")
+    }
+
     func test_open_doesNotStartAgain_whenTheChatHasMessages() async {
         let viewModel = makeViewModel()
         await viewModel.open()
